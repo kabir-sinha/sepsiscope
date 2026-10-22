@@ -1,6 +1,7 @@
 # 0003 — No open-source licence during development
 
 **Date:** 2026-10-10 · **Status:** Accepted
+**Amended:** 2026-10-22 (privacy wording only; decision unchanged)
 
 ## Context
 The project was in early development; the author kept all rights until the code was ready to publish.
