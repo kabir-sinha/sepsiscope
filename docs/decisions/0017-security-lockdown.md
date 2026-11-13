@@ -25,6 +25,16 @@ and in CI. Older commits still held personal wording and local timezone offsets
   and the release's checksums file against SHA-256 values written in the workflow, then
   scans the full history. No third-party action is used.
 
+## Amendment (2026-11-13): security floors
+The Dependabot alert list was cross-checked against `uv.lock`: every alerted package is at
+or above its patched release; `nbconvert` was the only one below (7.17.1 < 7.17.2) and was
+upgraded on its own. Every package upgraded for security in this batch now has a floor in
+`[tool.uv] constraint-dependencies` at the version locked today (certifi, filelock,
+gitpython, mlflow, mlflow-skinny, mlflow-tracing, nbconvert, pillow, pyasn1, soupsieve,
+tornado, virtualenv). Constraints only restrict versions and never add packages, so a
+later `uv lock` cannot silently fall back below a patched release; uv records them in
+`uv.lock`. ([uv settings: constraint-dependencies](https://docs.astral.sh/uv/reference/settings/#constraint-dependencies))
+
 ## Alternatives
 - A third-party gitleaks action: rejected in favour of a pinned, checksum-verified binary.
 
