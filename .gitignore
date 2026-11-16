@@ -51,3 +51,6 @@ web/coverage/
 .DS_Store
 .vscode/
 .idea/
+
+# Internal working notes stay local (Batch E, Part 4)
+docs/internal/
