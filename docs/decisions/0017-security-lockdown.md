@@ -3,7 +3,7 @@
 **Date:** 2026-11-13 · **Status:** Accepted · **Does not change** `docs/protocol.md`
 
 ## Context
-Security advisories published after Phase 1 affected the toolchain (uv trusting a
+Security advisories published after the data stage affected the toolchain (uv trusting a
 compromised root certificate, CPython, Node and git security releases) and several
 locked Python packages (pillow, mlflow, certifi, virtualenv and others). Server-side
 secret scanning is not relied on for this repository, so secrets must be caught locally

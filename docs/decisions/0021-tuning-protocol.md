@@ -6,7 +6,7 @@
 ## Context
 Protocol section 4 says tuning uses `GroupKFold(n_splits=5)` grouped by patient, inside
 the 60 % train split only, but does not fix the search method, budget or objective.
-Fixing them now, before Batch B, prevents tuning until the result looks good.
+Fixing them now, before model training, prevents tuning until the result looks good.
 
 ## Decision
 - **Search:** Optuna TPE sampler, seed 42, at most **50 trials**, median pruner.
@@ -21,8 +21,8 @@ Fixing them now, before Batch B, prevents tuning until the result looks good.
 - Optimise the utility: rejected, see above.
 
 ## Consequences
-Batch B has a fixed tuning budget; any extra trials need a new ADR.
+Model tuning has a fixed budget; any extra trials need a new ADR.
 
 ## Sources
-`docs/protocol.md` section 4 · Batch A plan (internal) A0.4 ·
+`docs/protocol.md` section 4 · Pre-registered before implementation (planning note, not published) ·
 [Optuna](https://optuna.org/) (pinned 5.0.0 in `pyproject.toml`)

@@ -5,8 +5,8 @@
 ## Context
 The protocol keeps `ICULOS`, `HospAdmTime`, `Unit1` and `Unit2` out of all main models
 because they describe hospital process rather than physiology, and adds them back only in
-an ablation. Before Phase 1 the unit columns were expected to act as a strong hospital
-fingerprint. Phase 1 measured how strong each marker actually is.
+an ablation. Before the data stage the unit columns were expected to act as a strong hospital
+fingerprint. The data stage measured how strong each marker actually is.
 
 ## Evidence (clean table, 40,336 patients)
 
@@ -30,7 +30,7 @@ are mixed). `HospAdmTime` also shifts between hospitals (Jensen-Shannon divergen
   shortly after onset, time in the ICU also carries label information.
 - `Unit1` and `Unit2` **stay excluded for now**, as the protocol says, but the reason is
   weaker than assumed: on their own they identify the hospital only 7.7 points better than
-  the baseline. **Revisit in Phase 2 with an ablation** that adds the unit columns back
+  the baseline. **Revisit in the model stage with an ablation** that adds the unit columns back
   on their own, separately from `ICULOS` and `HospAdmTime`, to measure their effect on
   external (A→B, B→A) performance.
 - The protocol's existing ablation 3 (all four columns added back) is unchanged. Any change
@@ -43,7 +43,7 @@ are mixed). `HospAdmTime` also shifts between hospitals (Jensen-Shannon divergen
   still combine with other features to identify the hospital.
 
 ## Consequences
-Phase 2 has one extra, pre-declared ablation (unit columns only). Nothing else changes.
+The model stage has one extra, pre-declared ablation (unit columns only). Nothing else changes.
 
 ## Sources
 `docs/eda_findings.md` section 7 · `uv run sepsiscope data verify` (unit missing share) ·

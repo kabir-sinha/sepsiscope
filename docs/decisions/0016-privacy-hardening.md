@@ -3,7 +3,7 @@
 **Date:** 2026-10-22 · **Status:** Accepted (name policy superseded by ADR 0023) · **Does not change** `docs/protocol.md`
 
 ## Context
-A full read-only audit before Phase 2 found no secrets, home paths, foreign emails or
+A full read-only audit before modelling found no secrets, home paths, foreign emails or
 data in the repository or its history, but it did find personal context: account-tier
 wording, the maintainer's name outside the copyright notice, references to other
 projects, machine-specific setup notes, working-habit notes in `CLAUDE.md`, and the local

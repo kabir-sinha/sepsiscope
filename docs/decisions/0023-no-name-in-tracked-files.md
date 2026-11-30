@@ -7,7 +7,7 @@
 
 ## Context
 ADR 0016 allowed the maintainer's name in two places: the README copyright line and the
-`pyproject.toml` author field. The final privacy scan before the Milestone 4 push asked for
+`pyproject.toml` author field. The final privacy scan before an earlier push asked for
 no personal name anywhere in the tracked files.
 
 ## Decision

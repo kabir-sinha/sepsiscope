@@ -1,6 +1,6 @@
 # Traceability: protocol → code → test → result
 
-Every rule in the frozen protocol (`docs/protocol.md`) and every Batch A decision, with the
+Every rule in the frozen protocol (`docs/protocol.md`) and every pre-registered evaluation decision, with the
 code that implements it, the test that checks it, and where its result is written. Result
 files under `reports/results/` hold numbers only (no patient IDs) and are byte-identical on
 a re-run of `uv run sepsiscope evaluate --all-baselines`.
@@ -30,8 +30,8 @@ a re-run of `uv run sepsiscope evaluate --all-baselines`.
 | §7.4 | Logistic regression; imputation and scaling fitted on train only | `models/baselines.py` (`make_logistic`, `LogisticJSON`) | `tests/test_baselines.py::test_imputation_uses_training_rows_only`, `test_logistic_json_matches_sklearn_and_round_trips` | `lr_*.json` |
 | §5 | Modified NEWS2 (max 17) as a probability, fitted on the training hospital | `models/baselines.py` (`fit_news2_probability`) | `tests/test_baselines.py::test_news2_probability_is_increasing` | `news2_*.json` → `fitted.news2_probability` |
 | ADR 0019 | Deployment adaptation: threshold from target calibration-split scores, evaluated on the rest | `evaluation/run.py` (`target_context`, `evaluate_model`) | `tests/test_evaluate.py::test_strict_threshold_comes_from_source_validation` | `deployment_adaptation` block |
-| ADR 0020 | Deferral metrics | Batch C | Batch C | Batch C |
-| ADR 0021 | Tuning: Optuna TPE, GroupKFold(5), AUPRC | Batch B | Batch B | Batch B |
-| §8 | Ablations | Batch B (switches exist in `configs/default.yaml` and `features/causal.py`) | `tests/test_features.py` (ICU-time switch) | Batch B |
+| ADR 0020 | Deferral metrics | robustness checks | robustness checks | robustness checks |
+| ADR 0021 | Tuning: Optuna TPE, GroupKFold(5), AUPRC | model stage | model stage | model stage |
+| §8 | Ablations | model stage (switches exist in `configs/default.yaml` and `features/causal.py`) | `tests/test_features.py` (ICU-time switch) | model stage |
 
 Module paths are relative to `src/sepsiscope/`.

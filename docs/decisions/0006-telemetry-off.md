@@ -5,7 +5,7 @@
 
 ## Context
 MLflow (>= 3.2) collects anonymous usage data by default. MLflow also turns it off on
-its own when it detects CI or pytest, so a naive test would pass even if our code did
+its own when it detects CI or pytest, so a naive test would pass even if this package's code did
 nothing.
 
 ## Decision
