@@ -1,9 +1,40 @@
 # Changelog
 
-Notable changes per phase. Dates are ISO 8601. The format follows
+Notable changes per release. Dates are ISO 8601. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Public readiness, Batch E (2026-11-16)
+## [Unreleased]
+
+### Added
+
+### Changed
+- Dependabot checks monthly and opens one grouped minor + patch PR per ecosystem (ADR 0028,
+  `5e96c46`).
+- Dependencies: ruff 0.17.5, typer 0.29.1, fastapi 0.162.6, types-pyyaml
+  6.0.12.20261113, hypothesis 6.170.15 and vite 8.3.8 (`05bee1d`, `965ef59`, `b943ceb`,
+  `2dd6023`, `0e84bc8`).
+- Documentation is organised per release; internal planning labels were removed.
+
+### Fixed
+- Demo: singular wording for counts of one ("1 hour", "1 false alarm"; `e209241`).
+- Demo: the selected patient and hour are kept when switching tabs (`69f22e5`).
+- CI commit check: when the previous tip is not in the checkout, every commit reachable
+  from the pushed tip is checked instead of failing (`9db4b08`).
+
+### Removed
+- `sepsiscope report`, a placeholder command that did nothing.
+
+## [1.1.1] – 2026-11-16
+
+### Changed
+- Results section renamed "Stress tests" (`236cc00`); README in a plainer, factual tone
+  (`3c1f908`).
+- Dependency updates from Dependabot, applied and tested locally: fastapi 0.162.2, typer
+  0.29.0, ruff 0.17.4 and the web dependencies (`1bca308`, `e01db3f`, `1c4c612`,
+  `4f70448`).
+- Dependabot holds major updates of pyarrow and duckdb (ADR 0027, `09d7cc9`).
+
+## [1.1.0] – 2026-11-16 — public release
 
 ### Added
 - `LICENSE` (Apache-2.0, official text) and `NOTICE` for the code, CC BY 4.0 for
@@ -25,12 +56,12 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - Dead code (`report_as_dict`, `relative_source`, `stepDecimals`) and the Vite starter
   assets.
 
-## Batch D, demo polish (2026-11-15 to 2026-11-16, tag `v1.0.1`)
+## [1.0.1] – 2026-11-16 — demo polish
 
 ### Added
 - One exact "Built by" + first-name byline on the demo header, allowed by the privacy
   rules in that file only (ADR 0025, `ca2c8ca`).
-- Results tab section "Robustness checks (Milestone 5)", built from the committed
+- Results tab section "Robustness checks" (now "Stress tests"), built from the committed
   band, deferral and budget files (`897a522`).
 
 ### Fixed
@@ -41,10 +72,10 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - Phone layout at 375 px and a meta description (`b0c5f88`); verdict badges wrap inside
   the patient cards (`406394b`).
 
-## Milestone 5, Batch C: robustness checks and reporting (2026-11-14 to 2026-11-15, tag `v1.0.0-m5`)
+## [1.0.0] – 2026-11-15 — robustness checks and reporting
 
 ### Added
-- Batch C plan and ADR 0024 with pass/fail criteria fixed before any result (`2206f41`).
+- ADR 0024 with pass/fail criteria fixed before any result (`2206f41`).
 - `sepsiscope analyses bands`: metrics within ICU-stay bands (`5adb79f`, `2c5851f`;
   results `102c05e`).
 - `sepsiscope analyses deferral`: class-conditional conformal deferral (`28d458e`,
@@ -61,10 +92,12 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - Demo: threshold label clear of the onset and selected-hour lines; LightGBM headline cards
   match the others (`86d25e9`, `4c3afb9`).
 
-## Milestone 4, Batch B: model, trust layer and demo (2026-11-13 to 2026-11-14)
+## Pre-1.0 development
 
-### Added
-- Batch B plan and ADR 0022 (`4d62fff`).
+### Model, trust layer and demo (2026-11-13 to 2026-11-14)
+
+#### Added
+- ADR 0022 (`4d62fff`).
 - LightGBM model and `sepsiscope train` (`75e3b4e`); Optuna tuning per ADR 0021 with the
   tuned parameters committed (`9b370e4`, `c53fd5c`).
 - Calibration (Platt headline, isotonic sensitivity) and per-alert explanations
@@ -79,18 +112,18 @@ Notable changes per phase. Dates are ISO 8601. The format follows
   self-hosted IBM Plex fonts (`ec62c5a` to `5c7a3c2`); WCAG 2.2 contrast check
   (`e614afe`).
 
-### Changed
+#### Changed
 - No personal name in tracked files (ADR 0023, `7d3942d`); commit-name rule (`6d3f874`);
   guard blocks `models/` and `data/demo/` (`3eaa228`).
 
-### Fixed
+#### Fixed
 - opentelemetry-api/sdk 1.45.2 and semantic-conventions 0.66b2 (CVE-2026-126360,
   `223e775`); 500 errors keep the security headers (`fcafd65`); independent scan fixes
   (`f29f18b`, `6f6846e`).
 
-## Milestone 3, Batch A: features, baselines and evaluation (2026-11-13)
+### Features, baselines and evaluation (2026-11-13)
 
-### Added
+#### Added
 - ADRs 0018-0021: NEWS2 oxygen item, strict external validation as the headline,
   deferral metrics, tuning protocol (`e9b1953`).
 - Causal hourly features with a tracked feature schema (`39e8e9e`).
@@ -101,9 +134,9 @@ Notable changes per phase. Dates are ISO 8601. The format follows
   files (`eff58ec`).
 - Traceability from the protocol to code, tests and results (`2ff05dd`).
 
-## Security lockdown (2026-11-13)
+### Security lockdown (2026-11-13)
 
-### Changed
+#### Changed
 - Toolchain minimums: uv 0.13.4, Python 3.13.18, Node 26.13.1; CI prints and enforces them
   (ADR 0017).
 - Security upgrades: pillow 13.0.0, mlflow 3.18.0, certifi 2026.10.23, virtualenv 21.15.6,
@@ -113,13 +146,13 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - `sepsiscope doctor` prints only the OS family and CPU architecture.
 - `privacy-audit` is strict by default (`--no-strict` for the lenient view; `a4e97dc`).
 
-### Added
+#### Added
 - gitleaks: pre-commit hook and a checksum-verified CI job over the full history.
-- Milestone 3 spec (internal plan, queued) and ADR 0017.
+- ADR 0017.
 
-## Privacy hardening (2026-10-22)
+### Privacy hardening (2026-10-22)
 
-### Added
+#### Added
 - `src/sepsiscope/audit/`: one set of privacy rules for the pre-commit guard, the git
   hooks, CI and the new `sepsiscope privacy-audit` command (masked output) (ADR 0016).
 - New rules: Linux and Windows home paths, ID shapes, notebook outputs and
@@ -128,7 +161,7 @@ Notable changes per phase. Dates are ISO 8601. The format follows
   offsets, allowed identities); CI checks every pushed commit the same way.
 - ADR 0016.
 
-### Changed
+#### Changed
 - All commits are made with `TZ=UTC` from 2026-10-22 on.
 - Docs reworded to be neutral and OS-neutral; other-project references and
   machine-specific notes removed. ADRs 0001, 0003, 0006 and 0008 amended
@@ -136,9 +169,9 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - CI runs the privacy guard after installing the package and checks out full history.
 - `.gitignore` covers local-only files, MLflow artifacts, SQLite stores, logs and web coverage.
 
-## Phase 1 — Data (2026-10-10)
+### Data (2026-10-10)
 
-### Added
+#### Added
 - `sepsiscope data download`: hardened, resumable downloader for the official PhysioNet S3
   bucket (single allowed host, HTTPS only, no redirects or credentials, `defusedxml`
   parsing, 1 MB response cap, path-containment check, size and MD5-vs-ETag verification,
@@ -159,24 +192,24 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - Dependencies: `defusedxml` (runtime, already locked transitively), `types-defusedxml` and
   `pandas-stubs` (dev).
 
-### Changed
+#### Changed
 - `docs/protocol.md`: citations made precise (Sepsis-3 Box 1 and Box 4, manuscript Table 2;
   ADRs 0011 and 0012). No method changed.
 - Config: new `paths.splits_dir`.
 
-### Notes
+#### Notes
 - Commit `a9e3027` ("add cleaning rules table and pandera schemas") also contains
   `src/sepsiscope/data/build.py`; its title under-describes it.
 - ADR 0015 records the measured hospital-marker strength (unit columns 58.1 %, `ICULOS`
-  start 65.0 %, baseline 50.4 %) and schedules a unit-columns-only ablation for Phase 2.
+  start 65.0 %, baseline 50.4 %) and schedules a unit-columns-only ablation for the model stage.
 
-### Fixed
+#### Fixed
 - Cleaning bounds are compared in the column's own float type, so room-air FiO2 values
   (0.21 stored as float32) are kept.
 
-## Phase 0 — Foundation (2026-10-10)
+### Project setup (2026-10-10)
 
-### Added
+#### Added
 - Project skeleton with uv, exact pins and a hashed lockfile; telemetry opt-outs; typed
   config; CLI with `doctor`; OpenMP smoke test; pre-commit hooks with a privacy guard;
   CI on pinned actions and runner; Vite scaffold with a research banner; frozen evaluation
