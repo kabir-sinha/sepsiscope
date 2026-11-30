@@ -12,7 +12,7 @@ metrics (official utility as the reference), thresholds chosen on validation onl
 baselines and ablations, before any download.
 
 ## Alternatives
-Decide as we go: rejected.
+Decide during the analysis: rejected.
 
 ## Consequences
 Changes need a new ADR, and results are then reported under both versions.

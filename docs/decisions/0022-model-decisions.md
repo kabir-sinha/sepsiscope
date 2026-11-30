@@ -1,12 +1,12 @@
-# 0022 — Batch B: LightGBM training, calibration, ablations and tracking decisions
+# 0022 — LightGBM training, calibration, ablations and tracking decisions
 
 **Date:** 2026-11-13 · **Status:** Accepted · **Does not change** `docs/protocol.md`
-(fixes details before any Batch B result exists)
+(fixes details before any model result exists)
 
 ## Context
-Batch B trains the main model (LightGBM), tunes it (ADR 0021), calibrates it, explains its
+The model stage trains the main model (LightGBM), tunes it (ADR 0021), calibrates it, explains its
 alerts and runs the ablations of protocol section 8. Several choices could be tuned after
-seeing results, so they are fixed here first. The plan is the internal Batch B plan.
+seeing results, so they are fixed here first.
 
 ## Decision
 1. **Calibration split.** Calibrators are fitted on the source hospital's **calibration**
@@ -56,9 +56,9 @@ seeing results, so they are fixed here first. The plan is the internal Batch B p
   synthetic data plus the saved, versioned tuning results.
 
 ## Consequences
-Batch B results are judged by criterion 10, fixed before any result. A "no" is reported as
+Model results are judged by criterion 10, fixed before any result. A "no" is reported as
 such.
 
 ## Sources
-Batch B plan (internal) · `docs/protocol.md` sections 4–8 · ADR 0004 (no pickle) · ADR 0015
+Pre-registered before implementation (planning note, not published) · `docs/protocol.md` sections 4–8 · ADR 0004 (no pickle) · ADR 0015
 (unit columns) · ADR 0021 (tuning)

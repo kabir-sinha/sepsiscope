@@ -1,10 +1,10 @@
 # 0020 — Deferral metrics for the trust layer
 
 **Date:** 2026-11-13 · **Status:** Accepted · **Does not change** `docs/protocol.md`
-(adds metrics; implementation in Batch C)
+(adds metrics; implementation in the robustness checks)
 
 ## Context
-The trust layer (Batch C) will let the model defer an hour ("I am not sure, ask a
+The trust layer will let the model defer an hour ("I am not sure, ask a
 clinician") instead of scoring it. A deferring model can look better simply by deferring
 the hard hours, so deferral needs its own metrics, fixed before any result is seen.
 
@@ -22,7 +22,7 @@ Every model that can defer reports, on the **unseen (target) hospital**:
   everything difficult.
 
 ## Consequences
-Batch C must log the deferral decision per hour so these numbers can be recomputed.
+The robustness checks must log the deferral decision per hour so these numbers can be recomputed.
 
 ## Sources
-`docs/protocol.md` section 5 · Batch A plan (internal) A0.3
+`docs/protocol.md` section 5 · Pre-registered before implementation (planning note, not published)

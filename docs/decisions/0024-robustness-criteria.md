@@ -1,13 +1,13 @@
-# 0024 — Batch C: pre-registered criteria for the shortcut check, deferral and budgets
+# 0024 — Pre-registered criteria for the shortcut check, deferral and budgets
 
 **Date:** 2026-11-14 · **Status:** Accepted · **Does not change** `docs/protocol.md`
-(adds analyses; fixed before any Batch C result exists)
+(adds analyses; fixed before any robustness result exists)
 
 ## Context
-Batch C checks whether the headline model relies on a time-in-ICU shortcut, adds an
+The robustness checks test whether the headline model relies on a time-in-ICU shortcut, adds an
 uncertainty-based deferral layer (ADR 0020) and reports alarm-budget sensitivity, lead-time
 distributions and subgroup CIs. Each of these can be made to look good after seeing results,
-so the rules are fixed here first. The plan is the internal Batch C plan.
+so the rules are fixed here first.
 
 ## Decision
 1. **Shortcut check (C1).** Rows are grouped by their hour's time since ICU admission:
@@ -61,12 +61,12 @@ so the rules are fixed here first. The plan is the internal Batch C plan.
 - Narrow bands (96+ h) and small subgroups give wide CIs.
 
 ## Consequences
-Batch C results are judged by items 1 and 3, fixed before any result. Per-hour deferral
+The robustness results are judged by items 1 and 3, fixed before any result. Per-hour deferral
 decisions are written to the ignored `data/` folder so the ADR 0020 metrics can be
 recomputed; only aggregates are committed.
 
 ## Sources
-Batch C plan (internal) · `docs/protocol.md` sections 3, 5, 6 · ADR 0019 (strict external
+Pre-registered before implementation (planning note, not published) · `docs/protocol.md` sections 3, 5, 6 · ADR 0019 (strict external
 headline) · ADR 0020 (deferral metrics) · ADR 0022 (calibration split, Platt headline) ·
 Vovk V. et al., *Algorithmic Learning in a Random World* (2005), Mondrian conformal
 prediction · Angelopoulos A.N., Bates S., *A Gentle Introduction to Conformal Prediction*
