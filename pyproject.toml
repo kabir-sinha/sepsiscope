@@ -1,6 +1,6 @@
 [project]
 name = "sepsiscope"
-version = "0.1.0"
+version = "1.2.0"
 description = "Explainable, alarm-budgeted sepsis early-warning research prototype (PhysioNet/CinC 2019)."
 readme = "README.md"
 license = "Apache-2.0"

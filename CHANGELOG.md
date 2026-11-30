@@ -3,10 +3,18 @@
 Notable changes per release. Dates are ISO 8601. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.2.0] – 2026-11-30
 
 ### Added
 - ADR 0029: one-time history clean-up before the first public release.
+- Privacy guard for pull-request titles, bodies and branch names in CI.
+- Screenshot guard: images only under `reports/figures/`, `web/public/` and the README
+  image `docs/img/hero.png`; screenshot file names and image metadata (PNG text, EXIF,
+  XMP, C2PA content credentials) are blocked.
+- Commit subjects follow Conventional Commits (at most 72 characters), checked by the
+  `commit-msg` hook and, from 2026-12-01, by the CI commit check (bots exempt).
+- Test-count floor in CI (`SEPSISCOPE_MIN_TESTS`).
+- README: CI badge and a screenshot of the demo.
 
 ### Changed
 - Dependabot checks monthly and opens one grouped minor + patch PR per ecosystem (ADR 0028,
@@ -15,6 +23,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
   6.0.12.20261113, hypothesis 6.170.15 and vite 8.3.8 (`05bee1d`, `965ef59`, `b943ceb`,
   `2dd6023`, `0e84bc8`).
 - Documentation is organised per release; internal planning labels were removed.
+- `SECURITY.md` covers supported versions, scope and what to include in a report.
+- Package version aligned with the release tags (was `0.1.0` in `pyproject.toml`).
 
 ### Fixed
 - Demo: singular wording for counts of one ("1 hour", "1 false alarm"; `e209241`).
