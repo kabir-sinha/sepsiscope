@@ -29,6 +29,9 @@ The history was cleaned up **once**, before publication, with `git-filter-repo` 
   the content of every kept file apart from the seven sentences.
 - **Tags** were re-created on the rewritten commits with their original dates;
   `v1.0.0-m5` is now `v1.0.0`.
+- **Second pass, same day:** one privacy rule was renamed to "ID-number shape" and its
+  test sample replaced by an obviously synthetic value that resembles no real ID format;
+  the rule's pattern is unchanged. No commits were dropped.
 - The result is published to a **new, empty repository**, so no pull-request reference or
   cached view of the old history remains. The maintainer keeps a private backup.
 

@@ -23,7 +23,7 @@ no personal name anywhere in the tracked files.
 - **Commit names.** The 28 commits not yet on GitHub were rewritten locally (dates kept,
   `+0000`) so that their author and committer name is the maintainer's first name and no
   old README/pyproject version in them carries the full name; commits already on GitHub
-  (up to `4d62fff`) are untouched. The audit rejects any commit name that contains a
+  (up to `28207fd`) are untouched. The audit rejects any commit name that contains a
   denylist value unless it is exactly the one name declared in the gitignored local file
   (`allow-author-name:`), so that name is never written into a tracked file. CI has no
   local file and checks emails and offsets only.
