@@ -130,8 +130,24 @@ def check_commit(
     return problems
 
 
-def outgoing_rev_args(from_ref: str, to_ref: str) -> list[str]:
-    """Commits being pushed: from..to, or everything not on any remote for a new branch."""
+def is_commit(root: Path, ref: str) -> bool:
+    """True if ``ref`` names a commit that exists in this repository."""
+    try:
+        git(root, "cat-file", "-e", f"{ref}^{{commit}}")
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
+def outgoing_rev_args(from_ref: str, to_ref: str, from_known: bool = True) -> list[str]:
+    """Commits being pushed: from..to, or everything not on any remote for a new branch.
+
+    If ``from_ref`` is not in the repository (a force-push after a history rewrite, where
+    CI's checkout no longer has the old tip), every commit reachable from ``to_ref`` is
+    checked instead, so the check neither crashes nor skips anything.
+    """
     if not from_ref or set(from_ref) == {"0"}:
         return [to_ref, "--not", "--remotes"]
+    if not from_known:
+        return [to_ref]
     return [f"{from_ref}..{to_ref}"]

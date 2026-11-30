@@ -18,6 +18,7 @@ from sepsiscope.audit.gitchecks import (
     ZERO_SHA,
     check_commit,
     check_message,
+    is_commit,
     outgoing_rev_args,
     read_commits,
 )
@@ -37,7 +38,9 @@ def check_range(root: Path, from_ref: str, to_ref: str, label: str) -> int:
         return 0
     denylist = load_denylist(root)
     allowed_names = load_allowed_author_names(root)
-    commits = read_commits(root, outgoing_rev_args(from_ref, to_ref))
+    new_branch = not from_ref or set(from_ref) == {"0"}
+    from_known = new_branch or is_commit(root, from_ref)
+    commits = read_commits(root, outgoing_rev_args(from_ref, to_ref, from_known))
     failed = False
     for commit in commits:
         found = check_commit(commit, denylist, allowed_names)
