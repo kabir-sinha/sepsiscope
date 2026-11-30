@@ -168,3 +168,13 @@ def git_commit(
     return subprocess.run(
         [GIT, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
     ).stdout.strip()
+
+
+def pytest_collection_finish(session: pytest.Session) -> None:
+    """Test-count floor: CI sets SEPSISCOPE_MIN_TESTS so tests cannot silently go missing."""
+    check_test_floor(len(session.items), os.environ.get("SEPSISCOPE_MIN_TESTS"))
+
+
+def check_test_floor(collected: int, floor: str | None) -> None:
+    if floor and collected < int(floor):
+        pytest.exit(f"only {collected} tests collected; the floor is {floor}", returncode=1)
