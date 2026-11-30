@@ -49,6 +49,10 @@ web/coverage/
 
 # --- OS / editors ---
 .DS_Store
+# Screenshots never belong in the repository (the privacy guard also blocks them)
+Screenshot*
+Screen Shot*
+CleanShot*
 .vscode/
 .idea/
 

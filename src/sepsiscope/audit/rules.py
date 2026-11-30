@@ -1,5 +1,5 @@
 """File rules: block personal paths, foreign emails, listed wording, IDs, env files,
-data, big files, PNG metadata, notebook outputs and local denylist values.
+data, big files, screenshots, image metadata, notebook outputs and local denylist values.
 
 Used by the pre-commit hook (``scripts/privacy_guard.py``), CI and ``privacy-audit``.
 Messages never contain the matched personal value in clear text.
@@ -56,7 +56,26 @@ WORDING_RES = (
 WORDING_EXEMPT = {"uv.lock", "web/package-lock.json"}
 # PNG chunks that can carry text, EXIF data or a timestamp.
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
-PNG_METADATA_CHUNKS = {"tEXt", "iTXt", "zTXt", "eXIf", "tIME"}
+# caBX: C2PA "content credentials", which can name the device, app or account.
+PNG_METADATA_CHUNKS = {"tEXt", "iTXt", "zTXt", "eXIf", "tIME", "caBX"}
+JPEG_METADATA_MARKERS = (b"Exif\x00\x00", b"http://ns.adobe.com/xap/")
+# Screenshot guard: images are committed only where the project keeps them, plus one
+# allow-listed README image. Anything else is most likely a screenshot.
+IMAGE_SUFFIXES = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".heic",
+    ".heif",
+    ".tif",
+    ".tiff",
+    ".bmp",
+}
+IMAGE_DIRS = (("reports", "figures"), ("web", "public"))
+IMAGE_FILES = frozenset({"docs/img/hero.png"})
+SCREENSHOT_NAME_RE = re.compile(r"^(screenshot|screen shot|cleanshot)", re.IGNORECASE)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 
 
@@ -95,6 +114,11 @@ def check_path(name: str) -> list[str]:
         problems.append("trained model output under models/ (local only)")
     if path.parts[:2] == ("data", "demo"):
         problems.append("demo data under data/demo/ (local only)")
+    if SCREENSHOT_NAME_RE.match(path.name):
+        problems.append("screenshot file name; rename it and check it shows nothing personal")
+    image_allowed = name in IMAGE_FILES or any(path.parts[: len(d)] == d for d in IMAGE_DIRS)
+    if path.suffix.lower() in IMAGE_SUFFIXES and not image_allowed:
+        problems.append("image outside reports/figures/, web/public/ and docs/img/hero.png")
     return problems
 
 
@@ -144,6 +168,8 @@ def check_content(
         bad = sorted(png_chunk_types(raw) & PNG_METADATA_CHUNKS)
         if bad:
             problems.append(f"PNG carries metadata chunks {bad}; save it without metadata")
+    if raw[:2] == b"\xff\xd8" and any(m in raw[:65536] for m in JPEG_METADATA_MARKERS):
+        problems.append("JPEG carries EXIF/XMP metadata; save it without metadata")
     if name.endswith(".ipynb"):
         problems.extend(check_notebook(raw))
     # UTF-16 text can also be valid UTF-8 (NUL bytes are legal), so always check it.
