@@ -1,4 +1,4 @@
-"""Telemetry must be off because of OUR code, not because MLflow detected pytest/CI."""
+"""Telemetry must be off because of this package's code, not because MLflow detected pytest/CI."""
 
 from __future__ import annotations
 

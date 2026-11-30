@@ -52,5 +52,5 @@ web/coverage/
 .vscode/
 .idea/
 
-# Internal working notes stay local (Batch E, Part 4)
+# Internal working notes stay local
 docs/internal/

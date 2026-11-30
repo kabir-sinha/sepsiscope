@@ -605,7 +605,7 @@ td.over {
   padding-left: 1.3rem;
 }
 
-/* Stress tests (Milestone 5 checks) */
+/* Stress tests (robustness checks) */
 .pass,
 .fail {
   display: inline-block;

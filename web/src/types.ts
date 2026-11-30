@@ -85,7 +85,7 @@ export type Results = {
   robustness: Robustness | null
 }
 
-// Milestone 5 robustness checks (from the committed bands_*, deferral_*, budgets_* files).
+// Robustness checks (from the committed bands_*, deferral_*, budgets_* files).
 export type Metric = { point: number; ci: [number, number] }
 export type BandsDir = {
   bands: string[]

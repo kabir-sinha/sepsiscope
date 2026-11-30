@@ -8,7 +8,6 @@ import re
 import socket
 from pathlib import Path
 
-import pytest
 from typer.testing import CliRunner
 
 from sepsiscope import __version__
@@ -21,13 +20,6 @@ def test_version() -> None:
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
     assert result.stdout.strip() == __version__
-
-
-@pytest.mark.parametrize("args", [["report"]])
-def test_stubs(args: list[str]) -> None:
-    result = runner.invoke(app, args)
-    assert result.exit_code == 0
-    assert "not implemented in Phase 0" in result.stdout
 
 
 def test_train_needs_lgbm_and_direction() -> None:

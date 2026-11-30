@@ -258,7 +258,7 @@ def test_plain_names() -> None:
 
 
 def test_results_robustness_from_committed_files(tmp_path: Path) -> None:
-    """Milestone 5 block of /api/results: copied from the committed C1-C3 files only."""
+    """Robustness block of /api/results: copied from the committed C1-C3 files only."""
     from sepsiscope.api.app import results_summary
 
     r = results_summary(RESULTS)["robustness"]
@@ -274,7 +274,7 @@ def test_results_robustness_from_committed_files(tmp_path: Path) -> None:
         assert c["criteria"] == {"a": False, "b": True, "c": True}
     assert list(r["budgets"]["A2B"]) == ["0.02", "0.05", "0.10"]
     assert round(r["budgets"]["A2B"]["0.02"]["difference"]["point"], 3) == -0.009
-    # Without the Milestone 5 files the block is simply absent.
+    # Without the robustness files the block is simply absent.
     for f in RESULTS.glob("*.json"):
         if not f.name.startswith("bands_"):
             (tmp_path / f.name).write_bytes(f.read_bytes())

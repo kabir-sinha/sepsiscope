@@ -1,4 +1,4 @@
-// "Stress tests" (Milestone 5 checks): C1 ICU-stay bands, C2 conformal deferral, C3 alert
+// "Stress tests" (robustness checks): C1 ICU-stay bands, C2 conformal deferral, C3 alert
 // budgets. Every number comes from the committed aggregate files via /api/results.
 import { DIRS, NAMES, ci, pct } from './resultsData'
 import type { Metric, Robustness as RobustnessDoc } from './types'
