@@ -26,9 +26,9 @@ UTC_REQUIRED_FROM = datetime(2026, 10, 22, tzinfo=UTC)
 # ADR 0023: the name left the tracked files on 2026-11-14. Blobs only in older commits keep
 # the old copyright/author-line allowance.
 NAME_LINES_ALLOWED_BEFORE = datetime(2026, 11, 15, tzinfo=UTC)
-# Commits already on GitHub before ADR 0023 (up to and including this one) keep their old
-# author name. The name rule applies to every later commit.
-OLD_NAMES_UNTIL = "31bb0c5b3191084bf4535f74bf343f4021bb14cc"
+# Commits made before ADR 0023 (up to and including this one) keep their old author name.
+# The name rule applies to every later commit.
+OLD_NAMES_UNTIL = "4d62fffc6a40b88a230d16746ea4000cb7773472"
 LINE_PREFIX_RE = re.compile(r"^line \d+: ")
 
 

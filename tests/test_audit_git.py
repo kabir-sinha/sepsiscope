@@ -137,6 +137,8 @@ def test_outgoing_rev_args() -> None:
     assert outgoing_rev_args("a" * 40, "b" * 40) == [f"{'a' * 40}..{'b' * 40}"]
     assert outgoing_rev_args(ZERO_SHA, "b" * 40) == ["b" * 40, "--not", "--remotes"]
     assert outgoing_rev_args("", "b") == ["b", "--not", "--remotes"]
+    # Unknown old tip (after a force-push): check everything reachable from `to`.
+    assert outgoing_rev_args("a" * 40, "b" * 40, from_known=False) == ["b" * 40]
 
 
 # --- hook entry points ---------------------------------------------------------------
@@ -191,3 +193,11 @@ def test_ci_commits_subcommand(repo: Path) -> None:
     head = commit("feat: next\n\nCo-Authored-By: Helper <a" + "@example.com>")
     assert hooks_main(["commits", "--from", base, "--to", base]) == 0
     assert hooks_main(["commits", "--from", base, "--to", head]) == 1
+
+
+def test_ci_commits_unknown_from_checks_all(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    bad = commit("feat: local time", tz="ABC-1")
+    head = commit("feat: clean")
+    unknown = "f" * 40  # the old tip after a force-push is not in the checkout
+    assert hooks_main(["commits", "--from", unknown, "--to", head]) == 1
+    assert f"{bad[:7]}: author offset" in capsys.readouterr().out
