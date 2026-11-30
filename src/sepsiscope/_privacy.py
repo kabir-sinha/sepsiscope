@@ -1,7 +1,7 @@
 """Telemetry opt-outs, applied before any third-party library is imported.
 
 This module is imported first by ``sepsiscope/__init__.py``. Setting the
-variables in ``os.environ`` also makes every subprocess we start inherit them.
+variables in ``os.environ`` also makes every subprocess started from here inherit them.
 
 * ``MLFLOW_DISABLE_TELEMETRY`` - MLflow's documented opt-out (MLflow >= 3.2).
 * ``DO_NOT_TRACK`` - the cross-tool convention; MLflow also honours it.

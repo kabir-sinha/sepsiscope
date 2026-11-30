@@ -70,7 +70,7 @@ class Fingerprint:
         return Fingerprint(**values)
 
 
-# Frozen expectations (docs/protocol.md plus the Phase 1 data facts).
+# Frozen expectations (docs/protocol.md plus the data facts in docs/data_card.md).
 EXPECTED: dict[str, dict[str, int]] = {
     "A": {
         "files": 20_336,

@@ -86,7 +86,7 @@ def _metric(doc: dict[str, Any], key: str) -> dict[str, Any]:
 
 
 def robustness_summary(results_dir: Path) -> dict[str, Any] | None:
-    """Milestone 5 checks (C1 bands, C2 deferral at the main alpha, C3 budgets) from the
+    """Robustness checks (C1 bands, C2 deferral at the main alpha, C3 budgets) from the
     committed aggregate files; None when any of them is missing."""
     names = [f"{k}_{d}.json" for k in ("bands", "deferral", "budgets") for d in DIRECTIONS]
     if not all((results_dir / n).is_file() for n in names):

@@ -1,4 +1,4 @@
-"""LightGBM main model (Batch B, ADR 0022): training, saving as text + JSON, loading.
+"""LightGBM main model (ADR 0022): training, saving as text + JSON, loading.
 
 - Trained on the source hospital's **training** split only.
 - Reproducible: ``deterministic=True``, fixed seed and thread count, column-wise histograms.

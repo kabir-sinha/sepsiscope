@@ -1,6 +1,7 @@
 """Alert quality at the headline 5 % budget: how trustworthy is an alert, and per patient?
 
-Post-hoc, descriptive (Batch E, after Milestone 5): no new model, threshold or criterion.
+Post-hoc, descriptive (added after the pre-registered analyses): no new model, threshold
+or criterion.
 For LightGBM, the logistic regression and NEWS2, both directions, at the committed headline
 thresholds (checked against ``{model}_{direction}.json``), on every patient of the unseen
 hospital, with the same patient-level bootstrap as the protocol (1,000 resamples, seed 42):

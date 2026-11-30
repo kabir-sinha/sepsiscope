@@ -36,7 +36,7 @@ features_app = typer.Typer(help="Feature commands.", no_args_is_help=True)
 app.add_typer(features_app, name="features")
 demo_app = typer.Typer(help="Local demo commands.", no_args_is_help=True)
 app.add_typer(demo_app, name="demo")
-analyses_app = typer.Typer(help="Batch C analyses (ADR 0024).", no_args_is_help=True)
+analyses_app = typer.Typer(help="Robustness analyses (ADR 0024).", no_args_is_help=True)
 app.add_typer(analyses_app, name="analyses")
 
 KEY_PACKAGES = (
@@ -49,8 +49,6 @@ KEY_PACKAGES = (
     "pydantic",
     "fastapi",
 )
-
-NOT_IMPLEMENTED = "not implemented in Phase 0"
 
 
 def _describe_interpreter(executable: str) -> str:
@@ -573,9 +571,3 @@ def evaluate(
     )
     for path in written:
         typer.echo(f"wrote {path.relative_to(REPO_ROOT)}")
-
-
-@app.command()
-def report() -> None:
-    """Build the report (later phase)."""
-    typer.echo(NOT_IMPLEMENTED)

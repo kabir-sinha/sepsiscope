@@ -1,4 +1,4 @@
-"""Phase 0 smoke tests: imports, OpenMP coexistence, explainability, model I/O."""
+"""Smoke tests: imports, OpenMP coexistence, explainability, model I/O."""
 
 from __future__ import annotations
 
