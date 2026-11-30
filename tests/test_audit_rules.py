@@ -123,6 +123,11 @@ def test_utf16_and_binary_home_paths() -> None:
         ("models/lgbm_A2B/feature_schema.json", "under models/"),
         ("models/baselines/lr_B2A/model.json", "under models/"),
         ("data/demo/demo_B2A.json", "under data/demo/"),
+        ("docs/Screenshot 2026-11-30 at 10.00.00.png", "screenshot file name"),
+        ("notes/CleanShot.txt", "screenshot file name"),
+        ("docs/img/other.png", "image outside"),
+        ("docs/demo.jpg", "image outside"),
+        ("README.webp", "image outside"),
     ],
 )
 def test_path_rules(name: str, expected: str) -> None:
@@ -135,6 +140,12 @@ def test_ordinary_paths_are_not_stores() -> None:
     assert check_path("src/sepsiscope/models/lgbm.py") == []  # the code package, not outputs
     assert check_path("src/sepsiscope/api/demo.py") == []
     assert check_path("docs/data_card.md") == []
+
+
+def test_allowed_images() -> None:
+    assert check_path("docs/img/hero.png") == []
+    assert check_path("reports/figures/results/decision_curve_A2B.png") == []
+    assert check_path("web/public/favicon.png") == []
 
 
 def test_large_file(tmp_path: Path) -> None:
@@ -160,6 +171,20 @@ def _png(extra_chunk: bytes | None) -> bytes:
 def test_png_metadata() -> None:
     assert check_content("a.png", _png(None)) == []
     assert any("tEXt" in p for p in check_content("a.png", _png(b"Software\x00x")))
+
+
+def test_png_content_credentials_chunk() -> None:
+    png = _png(None)
+    crc = zlib.crc32(b"caBX" + b"jumb").to_bytes(4, "big")
+    cabx = (4).to_bytes(4, "big") + b"caBX" + b"jumb" + crc
+    with_c2pa = png[:33] + cabx + png[33:]  # after the 8-byte signature and 25-byte IHDR
+    assert any("caBX" in p for p in check_content("a.png", with_c2pa))
+
+
+def test_jpeg_metadata() -> None:
+    assert check_content("a.jpg", b"\xff\xd8\xff\xdb" + b"\x00" * 16) == []
+    exif = b"\xff\xd8\xff\xe1\x00\x10Exif\x00\x00" + b"\x00" * 16
+    assert any("EXIF/XMP" in p for p in check_content("a.jpg", exif))
 
 
 def _nb(**changes: object) -> bytes:
