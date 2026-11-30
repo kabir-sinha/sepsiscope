@@ -2,8 +2,8 @@
 
 Questions follow Gebru T, Morgenstern J, Vecchione B, et al. *Datasheets for Datasets.*
 Communications of the ACM 2021;64(12):86-92,
-[doi:10.1145/3458723](https://doi.org/10.1145/3458723). We did not create the dataset; the
-answers describe the public release as published by its authors and as we found it.
+[doi:10.1145/3458723](https://doi.org/10.1145/3458723). This project did not create the dataset; the
+answers describe the public release as published by its authors and as found here.
 Numbers and checks are in [`data_card.md`](data_card.md), which this page links to rather
 than repeats.
 

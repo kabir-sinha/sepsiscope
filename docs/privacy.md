@@ -3,7 +3,7 @@
 ## What SepsiScope collects
 
 **Nothing.** The project has no analytics, no accounts and no remote logging. The API
-(later phases) binds to `127.0.0.1` only.
+binds to `127.0.0.1` only.
 
 **The only network call the project makes** is `sepsiscope data download`, and only when
 you run it: anonymous HTTPS GET requests to the official PhysioNet bucket

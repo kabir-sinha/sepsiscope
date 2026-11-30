@@ -175,8 +175,8 @@ The data (CC BY 4.0) is not included in this repository:
 
 ## AI assistance
 
-Development was AI-assisted using Claude Code (Anthropic). Every component was
-reviewed, tested and understood by me. Details: [docs/ai_assistance.md](docs/ai_assistance.md).
+Development was AI-assisted (Claude Code, Anthropic). The maintainer reviewed, tested and
+understood every change before committing it. Details: [docs/ai_assistance.md](docs/ai_assistance.md).
 
 ## Licence
 

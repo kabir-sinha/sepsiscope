@@ -1,4 +1,4 @@
-# EDA findings (Phase 1)
+# EDA findings
 
 Source: `notebooks/01_eda.ipynb`, which only calls `sepsiscope.data.pipeline.run_eda` on the
 **clean** table (1,552,210 rows, 40,336 patients). Every number below was produced on
@@ -140,7 +140,7 @@ the same kind of one-rule guess from it is right 65.0 % of the time (ADR 0015). 
 four columns (`Unit1`, `Unit2`, `ICULOS`, `HospAdmTime`) stay out of the main model and
 are added back only in an ablation, as the protocol says.
 
-## What this means for Phase 2
+## What this means for modelling
 
 1. Use rank- and time-aware metrics (utility, AUPRC, alarms per 100 patient-days); never accuracy.
 2. Missingness is the dominant property of the data: features must handle it explicitly
