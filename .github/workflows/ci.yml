@@ -50,7 +50,19 @@ jobs:
         # Also catches anything committed with `git commit --no-verify`. Generic patterns
         # only: the local denylist is gitignored and never exists in CI.
         run: git ls-files -z | xargs -0 uv run --frozen python scripts/privacy_guard.py
-      - name: Commit check (+0000 offsets, allowed identities, messages)
+      - name: Privacy guard (PR title, body and branch name)
+        # Public text that no file or commit check sees. Passed through env, never `${{ }}`
+        # inside `run:`, so the text cannot inject shell code. Generic patterns only.
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          printf '%s\n\n%s\n\n%s\n' "$PR_BRANCH" "$PR_TITLE" "$PR_BODY" > pr-text.txt
+          uv run --frozen python scripts/privacy_guard.py pr-text.txt
+      - name: Commit check (+0000 offsets, allowed identities, messages, subject format)
         # Push: before..sha. Pull request: base..head. Same rules as the pre-push hook.
         env:
           FROM_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
@@ -63,6 +75,9 @@ jobs:
       - name: Mypy (strict)
         run: uv run --frozen mypy src
       - name: Pytest
+        env:
+          # Test-count floor: fewer collected tests fail the run (raise it when adding tests).
+          SEPSISCOPE_MIN_TESTS: "410"
         run: uv run --frozen pytest --cov --cov-report=term
 
   gitleaks:
