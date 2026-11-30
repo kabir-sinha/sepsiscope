@@ -55,7 +55,7 @@ files contain 790,215 and 761,995; **the files are authoritative** (`docs/protoc
 41 columns per file, in this order: 8 vital signs (`HR`, `O2Sat`, `Temp`, `SBP`, `MAP`,
 `DBP`, `Resp`, `EtCO2`), 26 laboratory values, 6 demographics (`Age`, `Gender`, `Unit1`,
 `Unit2`, `HospAdmTime`, `ICULOS`) and `SepsisLabel`. Missing values are written as `NaN`.
-Our tables add `pid`, `hospital` and `t` (row index from 0) in front and change nothing else.
+SepsiScope's tables add `pid`, `hospital` and `t` (row index from 0) in front and change nothing else.
 
 ## Label definition (from the PhysioNet page)
 
@@ -93,8 +93,8 @@ happened", not "septic now".
 
 ## Units: listed vs observed
 
-The PhysioNet data dictionary and the stored values disagree for some variables. **We
-record the difference and do not convert any units.**
+The PhysioNet data dictionary and the stored values disagree for some variables. **The
+difference is recorded and no units are converted.**
 
 | Variable | Listed on the PhysioNet page | Observed values (5th / 50th / 95th percentile) | Reading |
 |---|---|---|---|
@@ -105,7 +105,7 @@ record the difference and do not convert any units.**
 | Platelets | "count*10^3/µL" | 65 / 181 / 378 | consistent with ×10³/µL as listed |
 | Temp | "Deg C" | 35.8 / 37.0 / 38.2 | as listed |
 
-The "Reading" column is our interpretation of the value ranges. It was not confirmed by the
+The "Reading" column is this project's interpretation of the value ranges. It was not confirmed by the
 dataset authors.
 
 ## Cleaning
