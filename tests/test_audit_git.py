@@ -15,6 +15,7 @@ from sepsiscope.audit.denylist import DENYLIST_FILE, load_allowed_author_names, 
 from sepsiscope.audit.gitchecks import (
     ZERO_SHA,
     check_commit,
+    check_format,
     check_message,
     outgoing_rev_args,
     read_commits,
@@ -201,3 +202,54 @@ def test_ci_commits_unknown_from_checks_all(repo: Path, capsys: pytest.CaptureFi
     unknown = "f" * 40  # the old tip after a force-push is not in the checkout
     assert hooks_main(["commits", "--from", unknown, "--to", head]) == 1
     assert f"{bad[:7]}: author offset" in capsys.readouterr().out
+
+
+# --- commit format (Conventional Commits) --------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "feat(audit): add a check",
+        "fix: thing\n\nBody.",
+        "docs(adr)!: breaking wording",
+        "# git comment first\nci: pin actions",
+        "Merge branch 'x'",
+    ],
+)
+def test_format_ok(message: str) -> None:
+    assert check_format(message) == []
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("Add a check", "Conventional Commits"),
+        ("feature: add a check", "Conventional Commits"),
+        ("feat(Audit): add a check", "Conventional Commits"),
+        ("feat:missing space", "Conventional Commits"),
+        ("feat: " + "x" * 70, "76 characters (max 72)"),
+    ],
+)
+def test_format_problems(message: str, expected: str) -> None:
+    assert any(expected in p for p in check_format(message))
+
+
+def test_commit_msg_hook_checks_format(repo: Path) -> None:
+    msg = repo / "msg.txt"
+    msg.write_text("updated stuff\n")
+    assert hooks_main(["commit-msg", str(msg)]) == 1
+
+
+def test_range_format_only_for_new_human_commits(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    base = commit("feat: base")
+    old = commit("old style subject", date="2026-11-01T10:00:00+0000")
+    bot = commit("bump the python group across 1 directory", email=BOT)
+    assert hooks_main(["commits", "--from", base, "--to", bot]) == 0
+    new = commit("new style subject", date="2026-12-02T10:00:00+0000")
+    assert hooks_main(["commits", "--from", bot, "--to", new]) == 1
+    out = capsys.readouterr().out
+    assert f"{new[:7]}: subject is not" in out
+    assert old[:7] not in out

@@ -30,6 +30,15 @@ TOOL_TRAILER_RE = re.compile(rf"^\s*[\w-]*{TOOL_NAMES}[\w-]*\s*:|^\s*[\w-]+\s*:.
 GENERATED_RE = re.compile(rf"generated\s+(with|by)\b.*\b{TOOL_NAMES}", re.IGNORECASE)
 SESSION_URL_RE = re.compile(r"exampletool\.example/", re.IGNORECASE)
 EMAIL_IN_LINE_RE = re.compile(r"<([^>]+)>")
+# Conventional Commits subject: type(scope)!: summary, at most 72 characters.
+COMMIT_TYPES = frozenset(
+    {"build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "revert", "style", "test"}
+)
+SUBJECT_RE = re.compile(rf"^(?:{'|'.join(sorted(COMMIT_TYPES))})(?:\([a-z0-9._/-]+\))?!?: \S")
+MAX_SUBJECT = 72
+# The range check applies the format rule from 2026-12-01T00:00:00Z (Unix time); older
+# commits predate it. The commit-msg hook checks every new message regardless of date.
+FORMAT_REQUIRED_FROM = 1_796_083_200
 
 
 def check_message(text: str, denylist: tuple[str, ...] = ()) -> list[str]:
@@ -53,6 +62,20 @@ def check_message(text: str, denylist: tuple[str, ...] = ()) -> list[str]:
             p.replace(f"line {index + 1}:", f"{where}:", 1)
             for p in check_line("COMMIT_EDITMSG", index + 1, line, denylist)
         )
+    return problems
+
+
+def check_format(text: str) -> list[str]:
+    """Conventional Commits subject line, at most 72 characters (git comments ignored)."""
+    lines = [line for line in text.splitlines() if not line.startswith("#")]
+    subject = next((line for line in lines if line.strip()), "")
+    if subject.startswith(("Merge ", "fixup! ", "squash! ")):
+        return []
+    problems = []
+    if not SUBJECT_RE.match(subject):
+        problems.append("subject is not 'type(scope): summary' (Conventional Commits)")
+    if len(subject) > MAX_SUBJECT:
+        problems.append(f"subject is {len(subject)} characters (max {MAX_SUBJECT})")
     return problems
 
 
