@@ -29,78 +29,77 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 
 ### Added
 - One exact "Built by" + first-name byline on the demo header, allowed by the privacy
-  rules in that file only (ADR 0025, `51f02c3`).
+  rules in that file only (ADR 0025, `ca2c8ca`).
 - Results tab section "Robustness checks (Milestone 5)", built from the committed
-  band, deferral and budget files (`21c8162`).
+  band, deferral and budget files (`897a522`).
 
 ### Fixed
 - Verdict for alerts before and after the early-warning window but not in it
-  (`early_and_late`; `c995dce`).
+  (`early_and_late`; `d326e36`).
 - In-chart labels placed clear of lines, alert dots and each other on every chart
-  (`4d73ae8`, `2b35a1a`).
-- Phone layout at 375 px and a meta description (`988308e`); verdict badges wrap inside
-  the patient cards (`95fda3e`).
+  (`161cbd0`, `922a8e7`).
+- Phone layout at 375 px and a meta description (`b0c5f88`); verdict badges wrap inside
+  the patient cards (`406394b`).
 
 ## Milestone 5, Batch C: robustness checks and reporting (2026-11-14 to 2026-11-15, tag `v1.0.0-m5`)
 
 ### Added
-- Batch C plan and ADR 0024 with pass/fail criteria fixed before any result (`e3da7ef`,
-  `e60da3e`).
-- `sepsiscope analyses bands`: metrics within ICU-stay bands (`ba4fc65`, `718b2ae`;
-  results `e3e21c7`).
-- `sepsiscope analyses deferral`: class-conditional conformal deferral (`f1f340a`,
-  `2492235`; results `6c19b25`).
+- Batch C plan and ADR 0024 with pass/fail criteria fixed before any result (`2206f41`).
+- `sepsiscope analyses bands`: metrics within ICU-stay bands (`5adb79f`, `2c5851f`;
+  results `102c05e`).
+- `sepsiscope analyses deferral`: class-conditional conformal deferral (`28d458e`,
+  `0e1282a`; results `5505417`).
 - `sepsiscope analyses budgets`: 2/5/10 % alert budgets, lead-time distribution and
-  subgroup CIs (`7bf9e1e`, `8a97251`; results `b899d92`).
+  subgroup CIs (`e80a73f`, `2c75afd`; results `d31c268`).
 - `sepsiscope reproduce`: every result from the verified dataset in one command
-  (`4c74d4c`); byte-identical re-run check (`0f5c622`) with a committed manifest
-  (`77399f9`).
-- Model card, datasheet and TRIPOD+AI checklist (`4b9f236`, `1b1fdfa`, `216bda0`).
-- In-repository privacy scan helpers and their positive control (`7d0e158`).
+  (`b111f22`); byte-identical re-run check (`ceb9dbb`) with a committed manifest
+  (`bbcc7c5`).
+- Model card, datasheet and TRIPOD+AI checklist (`5550a70`, `78b5894`, `056d6c6`).
+- In-repository privacy scan helpers and their positive control (`c889f2a`).
 
 ### Fixed
 - Demo: threshold label clear of the onset and selected-hour lines; LightGBM headline cards
-  match the others (`154567d`, `a5d29bc`).
+  match the others (`86d25e9`, `4c3afb9`).
 
 ## Milestone 4, Batch B: model, trust layer and demo (2026-11-13 to 2026-11-14)
 
 ### Added
-- Batch B plan and ADR 0022 (`31bb0c5`).
-- LightGBM model and `sepsiscope train` (`559029c`); Optuna tuning per ADR 0021 with the
-  tuned parameters committed (`572ae8e`, `c96d96f`).
+- Batch B plan and ADR 0022 (`4d62fff`).
+- LightGBM model and `sepsiscope train` (`75e3b4e`); Optuna tuning per ADR 0021 with the
+  tuned parameters committed (`9b370e4`, `c53fd5c`).
 - Calibration (Platt headline, isotonic sensitivity) and per-alert explanations
-  (`5f001c4`, `863ce7d`).
+  (`5002aaf`, `a98e33a`).
 - LightGBM in `sepsiscope evaluate` with paired difference CIs; results and explanation
-  summaries (`56fa8e6`, `be8c557`).
-- Ablation feature sets, ablation runner and hospital drift summary (`22bc612`,
-  `b9d2ac4`); post-hoc exploratory analysis (`103911e`).
-- MLflow tracking without personal paths (`12af436`).
+  summaries (`052f782`, `43770cc`).
+- Ablation feature sets, ablation runner and hospital drift summary (`d50c296`,
+  `f6038d6`); post-hoc exploratory analysis (`dc071f1`).
+- MLflow tracking without personal paths (`ab39c1c`).
 - Local demo: data, API on 127.0.0.1 with security headers, verdict rules, what-if
   budgets, and the React dashboard with replay, reasons panel, results, dark mode and
-  self-hosted IBM Plex fonts (`d18b415` to `d858e7a`); WCAG 2.2 contrast check
-  (`15c9173`).
+  self-hosted IBM Plex fonts (`ec62c5a` to `5c7a3c2`); WCAG 2.2 contrast check
+  (`e614afe`).
 
 ### Changed
-- No personal name in tracked files (ADR 0023, `1d3362b`); commit-name rule (`cce547d`);
-  guard blocks `models/` and `data/demo/` (`386b271`).
+- No personal name in tracked files (ADR 0023, `7d3942d`); commit-name rule (`6d3f874`);
+  guard blocks `models/` and `data/demo/` (`3eaa228`).
 
 ### Fixed
 - opentelemetry-api/sdk 1.45.2 and semantic-conventions 0.66b2 (CVE-2026-126360,
-  `ebe8e2f`); 500 errors keep the security headers (`f2b480c`); independent scan fixes
-  (`11f98b6`, `807fdaa`).
+  `223e775`); 500 errors keep the security headers (`fcafd65`); independent scan fixes
+  (`f29f18b`, `6f6846e`).
 
 ## Milestone 3, Batch A: features, baselines and evaluation (2026-11-13)
 
 ### Added
 - ADRs 0018-0021: NEWS2 oxygen item, strict external validation as the headline,
-  deferral metrics, tuning protocol (`49e21a8`).
-- Causal hourly features with a tracked feature schema (`3dafd89`).
+  deferral metrics, tuning protocol (`e9b1953`).
+- Causal hourly features with a tracked feature schema (`39e8e9e`).
 - Baselines: modified NEWS2 (max 17), SIRS, modified qSOFA (max 2) and logistic regression
-  (`44f1e1c`, `ca676cd`).
-- Metrics library with hand-computed fixtures (`8fe484e`).
+  (`5c6ac72`, `7f4a191`).
+- Metrics library with hand-computed fixtures (`643af1b`).
 - `sepsiscope evaluate`: strict external validation, deployment adaptation and result
-  files (`a45a02e`).
-- Traceability from the protocol to code, tests and results (`78e90f8`).
+  files (`eff58ec`).
+- Traceability from the protocol to code, tests and results (`2ff05dd`).
 
 ## Security lockdown (2026-11-13)
 
@@ -112,7 +111,7 @@ Notable changes per phase. Dates are ISO 8601. The format follows
   react and react-dom 19.3.1, vite 8.3.5, oxlint 1.89.0, @types/node 26.6.5; setup-uv
   v10.3.3; `uv_build <0.14`. EDA figures are byte-identical after the upgrade.
 - `sepsiscope doctor` prints only the OS family and CPU architecture.
-- `privacy-audit` is strict by default (`--no-strict` for the lenient view; `3564502`).
+- `privacy-audit` is strict by default (`--no-strict` for the lenient view; `a4e97dc`).
 
 ### Added
 - gitleaks: pre-commit hook and a checksum-verified CI job over the full history.
@@ -167,7 +166,7 @@ Notable changes per phase. Dates are ISO 8601. The format follows
 - Config: new `paths.splits_dir`.
 
 ### Notes
-- Commit `6b50fbc` ("add cleaning rules table and pandera schemas") also contains
+- Commit `a9e3027` ("add cleaning rules table and pandera schemas") also contains
   `src/sepsiscope/data/build.py`; its title under-describes it. History was not rewritten.
 - ADR 0015 records the measured hospital-marker strength (unit columns 58.1 %, `ICULOS`
   start 65.0 %, baseline 50.4 %) and schedules a unit-columns-only ablation for Phase 2.
