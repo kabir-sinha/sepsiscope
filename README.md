@@ -1,6 +1,10 @@
 # SepsiScope
 
+[![CI](https://github.com/kabir-sinha/sepsiscope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kabir-sinha/sepsiscope/actions/workflows/ci.yml)
+
 **Explainable, alarm-budgeted sepsis early warning, tested on a hospital it never saw.**
+
+![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk crosses the 4.96 % alert threshold at hour 9, inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
 
 SepsiScope predicts sepsis hours before onset from routine ICU data (vital signs, laboratory
 values and demographics, hour by hour) in the 40,336 patients of the PhysioNet/CinC
