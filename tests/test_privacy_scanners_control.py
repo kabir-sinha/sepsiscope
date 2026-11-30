@@ -24,8 +24,19 @@ GITLEAKS = shutil.which("gitleaks") or "gitleaks"
 
 
 def _env(**extra: str) -> dict[str, str]:
+    """Machine-independent environment: no git config, fake home, UTC and fixed +0000 dates.
+
+    Without fixed dates, commits made without an explicit date would carry the machine's
+    local offset, and the non-UTC count would depend on where the tests run. A test that
+    plants a non-UTC commit passes its own dates through ``extra``.
+    """
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env |= {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", **FAKE_ENV}
+    env |= {
+        "TZ": "UTC",
+        "GIT_AUTHOR_DATE": "2026-01-03T10:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-03T10:00:00+0000",
+    }
     return env | extra
 
 
