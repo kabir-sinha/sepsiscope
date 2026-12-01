@@ -3,6 +3,20 @@
 Notable changes per release. Dates are ISO 8601. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- Community health files: `CODE_OF_CONDUCT.md` (adapted from the Contributor Covenant
+  2.1), `CONTRIBUTING.md`, `ACCESSIBILITY.md`, issue forms with a privacy confirmation, a
+  pull-request template, and a security contact link in place of blank issues.
+
+### Changed
+- New tagline, "See sepsis coming." with the sub-line "Hour-by-hour ICU sepsis risk that
+  holds up at hospitals it has never seen, with a reason behind every alert.", in the
+  README, the demo header and meta description, `pyproject.toml`, `CITATION.cff` and the
+  model card. The README's "research prototype, not for clinical use" notice moved into
+  the limitations paragraph.
+
 ## [1.2.0] – 2026-11-30
 
 ### Added
