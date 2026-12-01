@@ -98,7 +98,7 @@ flowchart TD
 
 ## Quick start
 
-Prerequisites: Python 3.13, [uv](https://docs.astral.sh/uv/) 0.12 and Node 26.
+Prerequisites: Python 3.13, [uv](https://docs.astral.sh/uv/) 0.13 and Node 26.
 **macOS:** LightGBM also needs the OpenMP runtime `libomp` (for example `brew install libomp`).
 
 ```bash
