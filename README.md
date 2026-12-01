@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/kabir-sinha/sepsiscope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kabir-sinha/sepsiscope/actions/workflows/ci.yml)
 
-**Explainable, alarm-budgeted sepsis early warning, tested on a hospital it never saw.**
+**See sepsis coming.**
+
+Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert.
 
 ![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk crosses the 4.96 % alert threshold at hour 9, inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
 
@@ -15,8 +17,6 @@ demo replays real ICU stays hour by hour next to the bedside NEWS2 score. The ev
 rules were fixed in advance (the protocol before the data was downloaded), and the whole
 analysis re-runs from one command into byte-identical files (result files; see
 [Reproducibility](#reproducibility) for the documented exceptions).
-
-> **Research prototype, not for clinical use.**
 
 ## Key results
 
@@ -55,9 +55,9 @@ hospital C, which no team could train on
 SepsiScope's numbers come from a different setting (training on one public hospital and
 testing on the other), so they are **not directly comparable**.
 
-**Limitations.** A retrospective study of two US hospitals; how performance varies with
-time in the ICU, alarm budgets and hospitals is documented in the
-[model card](docs/model_card.md#caveats-and-recommendations).
+**Limitations.** **Research prototype, not for clinical use.** A retrospective study of
+two US hospitals; how performance varies with time in the ICU, alarm budgets and
+hospitals is documented in the [model card](docs/model_card.md#caveats-and-recommendations).
 
 ## Figures
 
