@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Pull requests: test the branch tip itself, not GitHub's synthetic merge commit,
+          # which carries the local time zone of whoever triggered it (ADR 0030).
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0  # full history: the commit check below needs the pushed range
       # No `python-version` input on purpose: uv reads .python-version itself,
