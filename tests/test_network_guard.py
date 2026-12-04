@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import errno
 import socket
 from pathlib import Path
 
@@ -19,7 +20,14 @@ def test_dns_lookup_is_blocked() -> None:
 @pytest.mark.parametrize("family", [socket.AF_INET, socket.AF_INET6])
 def test_connect_and_connect_ex_are_blocked(family: socket.AddressFamily) -> None:
     address = ("127.0.0.1", 9) if family == socket.AF_INET else ("::1", 9)
-    with socket.socket(family, socket.SOCK_STREAM) as sock:
+    try:
+        sock = socket.socket(family, socket.SOCK_STREAM)
+    except OSError as exc:
+        # Only IPv6 may be missing (EAFNOSUPPORT: errno 97 on Linux); IPv4 stays strict.
+        if family == socket.AF_INET6 and exc.errno == errno.EAFNOSUPPORT:
+            pytest.skip("this machine cannot create IPv6 sockets")
+        raise
+    with sock:
         with pytest.raises(NetworkBlockedError, match="connect"):
             sock.connect(address)
         with pytest.raises(NetworkBlockedError, match="connect"):
