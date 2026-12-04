@@ -55,6 +55,19 @@ README ("Reproducibility").
 3. Push the branch and open a pull request; fill in the template.
 4. Large changes: open an issue first so the approach can be agreed before you write code.
 
+### How changes land on `main`
+`main` only moves by fast-forward (ADR 0030). Once a pull request's checks are green, the
+maintainer pushes its tested head commit from a terminal:
+
+```bash
+TZ=UTC git push origin <sha>:refs/heads/main
+```
+
+GitHub's Merge, Squash and Rebase buttons are never used: they create new commits stamped
+with a local time zone, which the commit check rejects. If a branch is behind `main`,
+rebase it locally with `TZ=UTC` and push it again; for a Dependabot pull request, comment
+`@dependabot rebase` first.
+
 ## Commit messages
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
   `type(scope): summary`, with the type one of `feat`, `fix`, `docs`, `build`, `ci`,
