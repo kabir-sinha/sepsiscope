@@ -57,13 +57,21 @@ jobs:
         # Public text that no file or commit check sees. Passed through env, never `${{ }}`
         # inside `run:`, so the text cannot inject shell code. Generic patterns only.
         if: github.event_name == 'pull_request'
+        # Dependabot bodies quote upstream release notes, not text written here (PR #3 tripped
+        # on a word in pandera's notes): for its PRs only the branch name and
+        # title are checked.
         env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_BRANCH: ${{ github.head_ref }}
         run: |
           set -euo pipefail
-          printf '%s\n\n%s\n\n%s\n' "$PR_BRANCH" "$PR_TITLE" "$PR_BODY" > pr-text.txt
+          if [ "$PR_AUTHOR" = "dependabot[bot]" ]; then
+            printf '%s\n\n%s\n' "$PR_BRANCH" "$PR_TITLE" > pr-text.txt
+          else
+            printf '%s\n\n%s\n\n%s\n' "$PR_BRANCH" "$PR_TITLE" "$PR_BODY" > pr-text.txt
+          fi
           uv run --frozen python scripts/privacy_guard.py pr-text.txt
       - name: Commit check (+0000 offsets, allowed identities, messages, subject format)
         # Push: before..sha. Pull request: base..head. Same rules as the pre-push hook.
@@ -80,7 +88,7 @@ jobs:
       - name: Pytest
         env:
           # Test-count floor: fewer collected tests fail the run (raise it when adding tests).
-          SEPSISCOPE_MIN_TESTS: "410"
+          SEPSISCOPE_MIN_TESTS: "414"
         run: uv run --frozen pytest --cov --cov-report=term
 
   gitleaks:
