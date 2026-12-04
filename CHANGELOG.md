@@ -9,6 +9,10 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - Community health files: `CODE_OF_CONDUCT.md` (adapted from the Contributor Covenant
   2.1), `CONTRIBUTING.md`, `ACCESSIBILITY.md`, issue forms with a privacy confirmation, a
   pull-request template, and a security contact link in place of blank issues.
+- README links to the demonstration video and the presentation attached to the v1.2.0
+  release.
+- ADR 0030: changes land on `main` by fast-forward only; GitHub's merge buttons are not
+  used. `CONTRIBUTING.md` describes the steps.
 
 ### Changed
 - New tagline, "See sepsis coming." with the sub-line "Hour-by-hour ICU sepsis risk that
@@ -16,6 +20,13 @@ Notable changes per release. Dates are ISO 8601. The format follows
   README, the demo header and meta description, `pyproject.toml`, `CITATION.cff` and the
   model card. The README's "research prototype, not for clinical use" notice moved into
   the limitations paragraph.
+- README quick start: uv 0.13.
+
+### Fixed
+- CI tests the pull request's head commit instead of GitHub's synthetic merge commit,
+  which carried a local time zone and failed the commit-offset test.
+- The network-guard test skips its IPv6 case on machines that cannot create IPv6 sockets
+  (`EAFNOSUPPORT`); the IPv4 case stays strict.
 
 ## [1.2.0] – 2026-11-30
 
