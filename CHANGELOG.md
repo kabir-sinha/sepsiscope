@@ -27,6 +27,9 @@ Notable changes per release. Dates are ISO 8601. The format follows
   which carried a local time zone and failed the commit-offset test.
 - The network-guard test skips its IPv6 case on machines that cannot create IPv6 sockets
   (`EAFNOSUPPORT`); the IPv4 case stays strict.
+- CI's privacy check of pull-request text skips the body of Dependabot pull requests,
+  which quotes upstream release notes (PR #3 failed on a word in pandera's notes); the
+  branch name and title are still checked. Covered by `tests/test_ci_workflow.py`.
 
 ## [1.2.0] – 2026-11-30
 
