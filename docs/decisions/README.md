@@ -21,11 +21,11 @@ A decision is changed by a new ADR that supersedes it, never by editing history.
 
 | # | Decision | Status |
 |---|---|---|
-| [0001](0001-reuse-before-install.md) | Reuse existing tools; install only uv and libomp | Accepted |
-| [0002](0002-python-313-system-interpreter.md) | Python 3.13 via uv, using the Homebrew interpreter | Accepted |
+| [0001](0001-reuse-before-install.md) | Minimal toolchain: uv and libomp | Accepted |
+| [0002](0002-python-313-system-interpreter.md) | Python 3.13 via uv | Accepted |
 | [0003](0003-licence-all-rights-reserved.md) | No open-source licence during development | Superseded by 0026 |
 | [0004](0004-models-as-text-never-pickle.md) | Models as LightGBM text + JSON; never pickle/joblib | Accepted |
-| [0005](0005-openmp-single-process-smoke.md) | Homebrew libomp + single-process OpenMP smoke test | Accepted |
+| [0005](0005-openmp-single-process-smoke.md) | libomp + single-process OpenMP smoke test | Accepted |
 | [0006](0006-telemetry-off.md) | Telemetry off, enforced in code and tested | Accepted |
 | [0007](0007-frozen-evaluation-protocol.md) | Evaluation protocol frozen before data access | Accepted |
 | [0008](0008-ci-and-hooks.md) | CI and pre-commit design | Accepted |
@@ -36,7 +36,7 @@ A decision is changed by a new ADR that supersedes it, never by editing history.
 | [0013](0013-stratified-patient-splits.md) | Patient-level splits are stratified by the septic flag | Accepted |
 | [0014](0014-cleaning-plausibility-bounds.md) | Cleaning: conservative plausibility bounds | Accepted |
 | [0015](0015-hospital-marker-strength.md) | Measured strength of the hospital markers; unit columns to be revisited | Accepted |
-| [0017](0017-security-lockdown.md) | Security lockdown: patched toolchain, package fixes, gitleaks, sandbox, clean history | Accepted |
+| [0017](0017-security-lockdown.md) | Security baseline: toolchain minimums, package floors, gitleaks | Accepted |
 | [0018](0018-news2-oxygen-item.md) | Modified NEWS2 (max 17) oxygen item: missing FiO2 scores 0; 24 h carry-forward sensitivity | Accepted |
 | [0019](0019-strict-external-validation-headline.md) | Headline = strict external validation; deployment adaptation secondary | Accepted |
 | [0020](0020-deferral-metrics.md) | Deferral metrics for the trust layer | Accepted |

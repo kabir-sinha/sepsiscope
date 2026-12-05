@@ -1,28 +1,23 @@
-# 0001 — Reuse existing tools; install only what is missing
+# 0001 — Minimal toolchain: uv and libomp
 
 **Date:** 2026-10-10 · **Status:** Accepted
-**Amended:** 2026-10-22 (privacy wording only; decision unchanged)
 
 ## Context
-The local machine already hosts other projects that depend on the installed Python 3.13,
-Node 26, git and gh. Upgrades or duplicate runtimes could break them and waste disk.
+The project should run on a standard Python 3.13 and Node installation without duplicate
+runtimes.
 
 ## Decision
-A read-only inventory was taken first. Reused: the installed Python 3.13, Node 26
-(satisfies Vite 8's `^20.19.0 || >=22.12.0`), npm, git and gh.
-Installed with `brew install` only: **uv 0.12.24** and **libomp 23.1.3**. No `brew upgrade`,
-no `brew cleanup`, no sudo. `node@24` was not installed.
+Python 3.13, Node 26 (which satisfies Vite 8's `^20.19.0 || >=22.12.0`), npm and git are
+used as installed. uv and, on macOS, the OpenMP runtime libomp are the only additions.
 
 ## Alternatives
-- uv-managed Python download: rejected, a duplicate interpreter is not needed.
-- node@24: rejected, Node 26 already satisfies Vite's `engines`.
-- uv via the `curl | sh` installer: rejected; Homebrew is the approved source.
+- A uv-managed Python download: not needed when Python 3.13 is installed (ADR 0002).
+- An older Node line: not needed; Node 26 already satisfies Vite's `engines`.
 
 ## Consequences
-The project shares Homebrew's Python; if `python@3.13` is upgraded later, run `uv sync`
-to rebuild `.venv`. uv's package cache (`~/.cache/uv`) is shared across projects.
+After a change of the installed Python 3.13, `uv sync` rebuilds `.venv`.
 
 ## Sources
-[formulae.brew.sh/uv](https://formulae.brew.sh/formula/uv) ·
-[formulae.brew.sh/libomp](https://formulae.brew.sh/formula/libomp) ·
+[uv](https://docs.astral.sh/uv/) ·
+[libomp](https://openmp.llvm.org/) ·
 [Vite on npm (engines)](https://www.npmjs.com/package/vite)
