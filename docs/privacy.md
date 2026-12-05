@@ -32,8 +32,6 @@ Checked on 2026-10-10 against each tool's own docs or source.
 |---|---|---|---|
 | MLflow 3.17 | Yes (anonymous usage, since 3.2) | **Off** | `src/sepsiscope/_privacy.py` sets `MLFLOW_DISABLE_TELEMETRY=true` and `DO_NOT_TRACK=true` before mlflow can be imported; CI sets them too. `tests/test_privacy.py` proves the telemetry client is `None` in a clean subprocess where MLflow's own CI/pytest auto-detection is **not** triggered. ([MLflow source: `mlflow/telemetry/utils.py`](https://github.com/mlflow/mlflow/blob/v3.17.0/mlflow/telemetry/utils.py)) |
 | MLflow "agent hint" | Local log line containing an absolute path (username) | **Off** | `MLFLOW_DISABLE_AGENT_HINT=1` in `_privacy.py` and CI |
-| Homebrew | Yes (InfluxDB analytics) | **Off** (set 2026-10-10, global) | `brew analytics off`; check with `brew analytics state` ([docs](https://docs.brew.sh/Analytics)) |
-| GitHub CLI `gh` 2.101 | Yes | **Off** (set 2026-10-10, global) | `gh config set telemetry disabled`; check with `gh config get telemetry` (from `gh help environment` / `gh config --help`) |
 | uv | No telemetry setting exists | n/a | Sends a standard installer User-Agent to PyPI when downloading, like pip |
 | npm 11 | No telemetry | n/a | `npm audit` sends the dependency tree (package names/versions, nothing personal) to the npm registry |
 | Vite, oxlint, TypeScript | No telemetry | n/a | none |
@@ -42,26 +40,20 @@ Checked on 2026-10-10 against each tool's own docs or source.
 | pip-audit | No telemetry | n/a | Sends the dependency list to PyPI/OSV vulnerability databases when run |
 | `opentelemetry-*`, `databricks-sdk` (MLflow deps) | Only export if you configure an endpoint / Databricks URI | Not configured | none |
 
-## Public vs private
+## In the repository
 
-- **Repository:** private on GitHub until the maintainer makes it public. Nothing is
-  pushed without maintainer approval.
-- **Commit identity (metadata, not files):** the maintainer's name with the GitHub noreply
-  address, set at repo level. No personal email ever appears in history.
-- **Public later:** code, docs, figures and aggregate metrics only. Never the data,
-  never patient-level outputs.
+Code, documentation, figures and aggregate metrics only; never the data and never
+patient-level outputs. Commit metadata uses the GitHub noreply address.
 
 ## Guardrails (pre-commit, git hooks, CI)
 
-The rules live in `src/sepsiscope/audit/` (ADR 0016). `scripts/privacy_guard.py` runs
+The rules live in `src/sepsiscope/audit/` (ADR 0031). `scripts/privacy_guard.py` runs
 them on every commit and **blocks**:
 
 - absolute home paths: macOS (`/` + `Users/`, also in UTF-16 and binary content), Linux
   (`/` + `home/<name>`) and Windows (`C:` + `\Users\`)
 - any email address other than the noreply address (plus `@example.*` placeholders,
   GitHub `[bot]` noreply addresses and GitHub's own service addresses)
-- listed wording and ID shapes
-  (lockfiles are exempt from these two)
 - `.env` / `.env.*` files
 - `*.psv` / `*.parquet` anywhere, and `*.csv` under `data/`
 - files over 1 MB (also `check-added-large-files --maxkb=1000`)
@@ -82,25 +74,19 @@ so `git commit --no-verify` or `git push --no-verify` still fails CI.
 
 ### Local denylist
 
-A local denylist file (gitignored, mode 600) lists personal values, one per line;
-`#` starts a comment. It is read only when present, so CI uses generic patterns only.
-Matches are whole-word and case-insensitive; the GitHub handle inside the noreply address
-and the repository URL is not a hit. The maintainer's name is denied on every line of every
-tracked file (ADR 0023), with one exception (ADR 0025): the exact text "Built by" + first
-name in the demo header (`web/src/App.tsx`), built at run time from the local file and
-accepted in that one file only (`tests/test_attribution.py` fails on any other occurrence).
-Only history blobs from before 2026-11-15 keep the old copyright
-and author-line allowance. Commit author and committer
-names are checked against the same list: only the one name declared on an
-`allow-author-name:` line of the local file may contain a listed value (ADR 0023); commits
-already on GitHub before ADR 0023 keep their old name. Output always masks the value.
+A contributor may keep personal values and patterns in a gitignored
+`.privacy-denylist.local`: one per line, `#` starts a comment, and a line `re: <regex>` is a
+pattern (lockfiles are exempt from patterns). Values match as whole words, case-insensitive.
+The hooks and `privacy-audit` apply the file; CI does not. Output never shows a matched
+value. Personal names are denied in every tracked file (ADR 0031), with one exception: the
+demo byline "Built by" + first name in `web/src/App.tsx` (ADR 0025), which
+`tests/test_attribution.py` checks.
 
 ### Full audit
 
 `uv run sepsiscope privacy-audit` scans the tracked files, every blob in history, commit
 messages, identities, offsets and ref names, and prints masked output. It is strict by
-default (any finding fails); `--no-strict` lists findings that exist only in commits made
-before 2026-10-22 as known instead.
+default: any finding fails.
 
 ### Commit timezone
 
@@ -131,5 +117,4 @@ git log --format='%ae %ce' | sort -u
 ```
 
 The last command must print only the noreply address, plus GitHub's own bot identities on
-merged Dependabot pull requests (`49699333+dependabot[bot]@users.noreply.github.com` as
-author, and GitHub's own web-flow noreply address as committer). Neither is personal.
+Dependabot commits. Neither is personal.
