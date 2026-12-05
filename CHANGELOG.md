@@ -23,6 +23,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
   model card. The README's "research prototype, not for clinical use" notice moved into
   the limitations paragraph.
 - README quick start: uv 0.13.
+- The byte-check manifest is now `reports/manifest.json`.
 
 ### Fixed
 - CI tests the pull request's head commit instead of GitHub's synthetic merge commit,

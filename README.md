@@ -146,12 +146,12 @@ run is not byte-identical). Then start the demo:
 uv run sepsiscope demo serve
 ```
 
-**Byte check.** `reports/manifest_c6.json` holds the SHA-256 of every result file (paths
+**Byte check.** `reports/manifest.json` holds the SHA-256 of every result file (paths
 and hashes only). After a re-run, this compares them (only the commit hash inside each
 `model.json` is ignored):
 
 ```bash
-uv run python scripts/byte_check.py --compare reports/manifest_c6.json
+uv run python scripts/byte_check.py --compare reports/manifest.json
 ```
 
 If a browser's HTTPS-only mode blocks plain-HTTP localhost, open the address in a normal
