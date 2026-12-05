@@ -3,11 +3,11 @@
 **Date:** 2026-12-04 · **Status:** Accepted · **Does not change** `docs/protocol.md`
 
 ## Context
-Every commit on `main` must carry a `+0000` offset and an allowed identity (ADR 0016); the
+Every commit on `main` must carry a `+0000` offset and an allowed identity (ADR 0031); the
 CI commit check and `test_cli_on_this_repository_is_masked` enforce this. GitHub's web
 buttons do not respect it: for pull request #5, GitHub's synthetic merge commit
 (`refs/pull/5/merge`, `9ca4d70`) was stamped with the local time zone of the person who
-opened the page (`+0530`), and the `python` check failed on it. "Create a merge commit",
+opened the page (not `+0000`), and the `python` check failed on it. "Create a merge commit",
 "Squash and merge" and "Rebase and merge" all write new commits on GitHub's side in the
 same way, so any of them would put a non-UTC commit on `main`.
 
