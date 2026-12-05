@@ -26,6 +26,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - The byte-check manifest is now `reports/manifest.json`.
 
 ### Fixed
+- `docs/data_manifest.md`: the file and byte counts are in their own cells again (40,336
+  files, 255,057,484 bytes, with the per-set split).
 - CI tests the pull request's head commit instead of GitHub's synthetic merge commit,
   which carried a local time zone and failed the commit-offset test.
 - The network-guard test skips its IPv6 case on machines that cannot create IPv6 sockets

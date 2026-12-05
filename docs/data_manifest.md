@@ -8,9 +8,9 @@ anyone can check that they have the same bytes.
 | Source | Official PhysioNet public bucket, `https://physionet-open.s3.amazonaws.com/`, prefix `challenge-2019/1.0.0/training/` |
 | Dataset | PhysioNet/CinC Challenge 2019 v1.0.0, training sets A and B (CC BY 4.0) |
 | Downloaded | 2026-10-10, with `uv run sepsiscope data download` |
-| Files | 40336 255057484 20336 20000 131388704 123668780 (`training_setA`: , `training_setB`: ) |
-| Bytes |  (`training_setA`: , `training_setB`: ) |
-| Integrity | every file: size equals the listed size, and MD5 equals the S3 ETag (all 40336 255057484 20336 20000 131388704 123668780 ETags are plain MD5s; none is multipart) |
+| Files | 40,336 (`training_setA`: 20,336, `training_setB`: 20,000) |
+| Bytes | 255,057,484 (`training_setA`: 131,388,704, `training_setB`: 123,668,780) |
+| Integrity | every file: size equals the listed size, and MD5 equals the S3 ETag (all 40,336 ETags are plain MD5s; none is multipart) |
 | Manifest | `data/raw/MANIFEST.json` (key, size, md5 per file; git-ignored) |
 | SHA-256 of the manifest | `13792ab7d150b76354c80aa554b295b77bc63990aa0544bfbcfb8a0cf8910998` |
 
