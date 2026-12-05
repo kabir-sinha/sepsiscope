@@ -16,7 +16,7 @@ from pathlib import Path
 ROOTS = ("reports", "models")
 DEMO_GLOB = "data/demo/*.json"
 # Committed manifests live in reports/ but are the reference, not an output.
-MANIFEST_GLOB = "manifest_*.json"
+MANIFEST_GLOB = "manifest*.json"
 _COMMIT = re.compile(rb'"git_commit": "(?:[0-9a-f]{40}|unknown)"')
 _PLACEHOLDER = b'"git_commit": "<ignored>"'
 
