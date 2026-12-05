@@ -65,7 +65,7 @@ def build_features(
 
 
 def build_ablation_features(data_dir: Path, switches: FeatureSwitches) -> list[FeatureResult]:
-    """Main features plus ICU-time and unit columns, in a separate ignored file (B5).
+    """Main features plus ICU-time and unit columns, in a separate ignored file.
 
     The main feature files and the tracked schema are not touched.
     """

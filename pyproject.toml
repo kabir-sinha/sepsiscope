@@ -44,8 +44,7 @@ requires = ["uv_build>=0.12.24,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
-# Reuse the Homebrew Python 3.13 already on the local machine instead of downloading a
-# uv-managed copy. CI (no system 3.13) can still fall back to a managed one.
+# Prefer an installed Python 3.13 over a uv-managed download; CI falls back to a managed one.
 python-preference = "system"
 # Same uv minor locally and in CI (setup-uv reads this).
 required-version = ">=0.13.4,<0.14"

@@ -83,7 +83,7 @@ def matrix(frame: pd.DataFrame, features: Sequence[str]) -> np.ndarray:
 
 
 def data_sha256(x: np.ndarray, y: np.ndarray, features: Sequence[str]) -> str:
-    """SHA-256 of the training data contents only: names, values and labels (P2)."""
+    """SHA-256 of the training data contents only: names, values and labels."""
     h = hashlib.sha256()
     h.update("\n".join(features).encode("utf-8"))
     h.update(np.ascontiguousarray(x, dtype=np.float32).tobytes())

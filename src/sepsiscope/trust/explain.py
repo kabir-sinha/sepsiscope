@@ -6,7 +6,7 @@ the raw score: sum(contributions) + base = raw score. Platt scaling is increasin
 feature that pushes the raw score up also pushes the calibrated risk up (ADR 0022).
 
 Rows are processed in chunks so memory stays bounded. Nothing patient-level is written to
-tracked files; only aggregates leave this module through the evaluation (P3).
+tracked files; only aggregates leave this module through the evaluation.
 """
 
 from __future__ import annotations

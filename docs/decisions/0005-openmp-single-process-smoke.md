@@ -1,4 +1,4 @@
-# 0005 — Homebrew libomp + single-process OpenMP smoke test
+# 0005 — libomp + single-process OpenMP smoke test
 
 **Date:** 2026-10-10 · **Status:** Accepted
 

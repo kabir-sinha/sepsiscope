@@ -53,7 +53,7 @@ repos:
         language: unsupported
         types: [jupyter]
       - id: gitleaks
-        # System binary (Homebrew `gitleaks`), scans only what is staged; secrets redacted.
+        # System `gitleaks` binary; scans only what is staged; secrets redacted.
         name: gitleaks (staged changes)
         entry: gitleaks git --pre-commit --staged --redact --no-banner --verbose
         language: unsupported
