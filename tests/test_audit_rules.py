@@ -267,7 +267,7 @@ def test_name_denied_in_tracked_files_even_on_copyright_lines() -> None:
     assert name_allowed_on("pyproject.toml", author_line)
     assert not name_allowed_on("docs/privacy.md", copyright_line)
     assert not name_allowed_on("README.md", f"Written by {FAKE_NAME}.")
-    # ADR 0023: tracked files and the commit guard deny the name everywhere ...
+    # ADR 0031: tracked files and the commit guard deny the name everywhere ...
     assert _lines(copyright_line, "README.md", (FAKE_NAME,)) != []
     assert _lines(author_line, "pyproject.toml", (FAKE_NAME,)) != []
     # ... and only old history blobs keep the copyright-line allowance.

@@ -1,7 +1,7 @@
 """``sepsiscope privacy-audit``: tracked files, every blob in history, commit messages,
 identities, timezone offsets and ref names, with masked output.
 
-Strict by default: every finding fails the run. With
+Strict by default (ADR 0031): every finding fails the run. With
 ``strict=False`` (``--no-strict``), findings that exist only in commits made before
 ``UTC_REQUIRED_FROM`` are listed as *known* instead of failing.
 """
@@ -23,11 +23,11 @@ from sepsiscope.audit.rules import check_content, check_line, check_path
 
 # Commits from this moment on must be fully clean (all are made with TZ=UTC).
 UTC_REQUIRED_FROM = datetime(2026, 10, 22, tzinfo=UTC)
-# ADR 0023: the name left the tracked files on 2026-11-14. Blobs only in older commits keep
-# the old copyright/author-line allowance.
+# ADR 0031: no name in tracked files since 2026-11-14. Blobs only in older commits keep the
+# old copyright/author-line allowance.
 NAME_LINES_ALLOWED_BEFORE = datetime(2026, 11, 15, tzinfo=UTC)
-# Commits made before ADR 0023 (up to and including this one) keep their old author name.
-# The name rule applies to every later commit.
+# Commits up to and including this one keep their old author name; the name rule applies
+# to every later commit.
 OLD_NAMES_UNTIL = "28207fd5fd52f3d7b2cc150e1db5216e162e6edf"
 LINE_PREFIX_RE = re.compile(r"^line \d+: ")
 

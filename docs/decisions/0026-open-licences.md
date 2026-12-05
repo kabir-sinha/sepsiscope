@@ -14,7 +14,7 @@ release and wants others to be able to reuse the code and cite the work.
 - **Code** (everything not listed below): Apache License 2.0. `LICENSE` holds the official
   text, byte-identical to <https://www.apache.org/licenses/LICENSE-2.0.txt> (11,358 bytes,
   appendix left as published). `NOTICE` carries the copyright line "Copyright 2026
-  SepsiScope contributors" (ADR 0023: no personal name in a tracked file; the git history
+  SepsiScope contributors" (ADR 0031: no personal name in a tracked file; the git history
   records who wrote what) and the third-party and data attributions.
 - **Documentation, figures and result files** (`docs/`, `README.md`, `reports/`):
   Creative Commons Attribution 4.0 International (CC BY 4.0).

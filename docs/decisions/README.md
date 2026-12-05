@@ -14,6 +14,7 @@ A decision is changed by a new ADR that supersedes it, never by editing history.
 | [0022](0022-model-decisions.md) | Separate calibration split, Platt scaling, pre-set success criterion against the logistic regression | Calibration and thresholds never reuse the same rows; "better than the baseline" was defined in advance |
 | [0024](0024-robustness-criteria.md) | Pass/fail rules for the robustness checks written down before running them | The ICU-stay, deferral and alarm-budget checks are reported exactly as pre-registered |
 | [0004](0004-models-as-text-never-pickle.md) | Models saved as LightGBM text plus JSON; never pickle | Saved models are readable, diffable and cannot run code when loaded |
+| [0031](0031-repository-hygiene.md) | Repository hygiene: one rule set for hooks, CI and a full-history audit; UTC commits | No patient data, models, secrets or personal data enter the repository |
 | [0026](0026-open-licences.md) | Apache-2.0 for code; CC BY 4.0 for documentation, figures and results | Others may reuse and cite the work; the PhysioNet attribution is kept |
 
 ## All decisions
@@ -47,3 +48,4 @@ A decision is changed by a new ADR that supersedes it, never by editing history.
 | [0027](0027-hold-pyarrow-duckdb-majors.md) | Hold major upgrades of pyarrow and duckdb (byte-identical reproducibility) | Accepted |
 | [0028](0028-grouped-monthly-dependabot.md) | Monthly, grouped Dependabot updates (minor + patch per ecosystem) | Accepted |
 | [0030](0030-land-by-fast-forward.md) | Changes land on `main` by fast-forward only; no GitHub merge buttons | Accepted |
+| [0031](0031-repository-hygiene.md) | Repository hygiene: rules, commits, local values, names, secrets | Accepted |
