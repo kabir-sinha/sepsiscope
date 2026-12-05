@@ -1,4 +1,4 @@
-"""Tracked result files hold no patient IDs and nothing personal (plan P3)."""
+"""Tracked result files hold no patient IDs and nothing personal."""
 
 from __future__ import annotations
 

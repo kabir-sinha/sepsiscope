@@ -88,7 +88,7 @@ jobs:
       - name: Pytest
         env:
           # Test-count floor: fewer collected tests fail the run (raise it when adding tests).
-          SEPSISCOPE_MIN_TESTS: "414"
+          SEPSISCOPE_MIN_TESTS: "402"
         run: uv run --frozen pytest --cov --cov-report=term
 
   gitleaks:

@@ -165,9 +165,9 @@ def is_commit(root: Path, ref: str) -> bool:
 def outgoing_rev_args(from_ref: str, to_ref: str, from_known: bool = True) -> list[str]:
     """Commits being pushed: from..to, or everything not on any remote for a new branch.
 
-    If ``from_ref`` is not in the repository (after a force-push, where
-    CI's checkout no longer has the old tip), every commit reachable from ``to_ref`` is
-    checked instead, so the check neither crashes nor skips anything.
+    If ``from_ref`` is not in the repository (an old tip that CI's checkout does not have),
+    every commit reachable from ``to_ref`` is checked instead, so the check neither crashes
+    nor skips anything.
     """
     if not from_ref or set(from_ref) == {"0"}:
         return [to_ref, "--not", "--remotes"]

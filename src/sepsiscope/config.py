@@ -53,7 +53,7 @@ class FeatureSwitches(_Strict):
 
 
 class Api(_Strict):
-    # Only the loopback address is accepted (plan P4): the demo is never reachable from
+    # Only the loopback address is accepted: the demo is never reachable from
     # another machine.
     host: Literal["127.0.0.1"]
     port: int = Field(ge=1024, le=65535)

@@ -24,7 +24,7 @@ app = typer.Typer(
 
 @app.callback()
 def _setup() -> None:
-    """Rewrite personal paths in log records and error tracebacks (B6)."""
+    """Rewrite personal paths in log records and error tracebacks."""
     from sepsiscope.logscrub import install
 
     install()
