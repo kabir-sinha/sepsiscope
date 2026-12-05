@@ -14,7 +14,8 @@
   "demographics": true,
   "measurement_process": true,
   "trends": true,
-  "icu_time": false
+  "icu_time": false,
+  "unit_columns": false
  },
  "count": 130,
  "features": [
