@@ -30,6 +30,10 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - CI's privacy check of pull-request text skips the body of Dependabot pull requests,
   which quotes upstream release notes (PR #3 failed on a word in pandera's notes); the
   branch name and title are still checked. Covered by `tests/test_ci_workflow.py`.
+- `reports/features/feature_schema.json` now records the `unit_columns` switch, like the
+  model schemas; it had been written before that switch existed. The byte-check manifest
+  is updated to match; the other 90 files re-create byte-identically with the updated
+  numpy, pandas, shap and optuna.
 
 ## [1.2.0] – 2026-11-30
 
