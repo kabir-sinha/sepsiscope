@@ -1,25 +1,20 @@
-# 0017 — Security lockdown: patched toolchain, package fixes, gitleaks
+# 0017 — Security baseline: toolchain minimums, package floors, gitleaks
 
 **Date:** 2026-11-13 · **Status:** Accepted · **Does not change** `docs/protocol.md`
 
 ## Context
-Security advisories published after the data stage affected the toolchain (uv trusting a
-compromised root certificate, CPython, Node and git security releases) and several
-locked Python packages (pillow, mlflow, certifi, virtualenv and others). Server-side
-secret scanning is not relied on for this repository, so secrets must be caught locally
-and in CI. Older commits still held personal wording and local timezone offsets
-(ADR 0016 recorded them as known).
+Security advisories affected the toolchain (uv, CPython, Node, git) and several locked
+Python packages (pillow, mlflow, certifi, virtualenv and others). Secrets must be caught
+locally and in CI.
 
 ## Decision
 - **Toolchain minimums.** uv `>=0.13.4,<0.14` (`[tool.uv] required-version`), Python
   `>=3.13.18,<3.14` (`requires-python`), Node `>=26.13.1`. The project stays on Python 3.13
   even though uv 0.13 defaults to 3.15. CI prints the resolved versions and fails below
-  these minimums. Local tools are upgraded one Homebrew formula at a time, without a
-  global upgrade, cleanup or dependent upgrades.
+  these minimums.
 - **Package fixes** come only from official releases, through `uv lock
-  --upgrade-package` for the flagged packages (no unrelated upgrades). Dependabot pull
-  requests are applied locally with `TZ=UTC` and then closed. `pip-audit` and `npm audit`
-  must both report zero.
+  --upgrade-package` for the flagged packages (no unrelated upgrades). `pip-audit` and
+  `npm audit` must both report zero.
 - **gitleaks.** A pre-commit hook runs the system binary on staged changes (redacted). A
   CI job downloads the official release at a pinned version and verifies both the tarball
   and the release's checksums file against SHA-256 values written in the workflow, then
