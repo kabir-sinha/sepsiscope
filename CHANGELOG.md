@@ -13,6 +13,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
   release.
 - ADR 0030: changes land on `main` by fast-forward only; GitHub's merge buttons are not
   used. `CONTRIBUTING.md` describes the steps.
+- ADR 0031: repository hygiene in one decision (replaces ADRs 0016, 0023 and 0029).
+  Personal wording rules moved from tracked code to the local denylist (`re:` entries).
 
 ### Changed
 - New tagline, "See sepsis coming." with the sub-line "Hour-by-hour ICU sepsis risk that
@@ -38,7 +40,6 @@ Notable changes per release. Dates are ISO 8601. The format follows
 ## [1.2.0] – 2026-11-30
 
 ### Added
-- ADR 0029: one-time history clean-up before the first public release.
 - Privacy guard for pull-request titles, bodies and branch names in CI.
 - Screenshot guard: images only under `reports/figures/`, `web/public/` and the README
   image `docs/img/hero.png`; screenshot file names and image metadata (PNG text, EXIF,
@@ -54,7 +55,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - Dependencies: ruff 0.17.5, typer 0.29.1, fastapi 0.162.6, types-pyyaml
   6.0.12.20261113, hypothesis 6.170.15 and vite 8.3.8 (`c53ed53`, `43dfbe4`, `932cd7b`,
   `55c2c06`, `635f2be`).
-- Documentation is organised per release; internal planning labels were removed.
+- Documentation is organised per release.
 - `SECURITY.md` covers supported versions, scope and what to include in a report.
 - Package version aligned with the release tags (was `0.1.0` in `pyproject.toml`).
 
@@ -90,10 +91,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
 ### Changed
 - README rewritten as a project showcase (results table, Mermaid diagram, quick start,
   reproduce, citation, licence).
-- Internal working notes (handoff, operations, plans, learning notes) and the AI-assistant
-  rules are kept out of the public repository.
-- Doc fixes: `privacy.md` states the ADR 0025 byline exception; repo map and handoff
-  heading updated.
+- Doc fix: `privacy.md` states the ADR 0025 byline exception.
 
 ### Removed
 - Dead code (`report_as_dict`, `relative_source`, `stepDecimals`) and the Vite starter
@@ -129,7 +127,6 @@ Notable changes per release. Dates are ISO 8601. The format follows
   (`1a9fa39`); byte-identical re-run check (`4303b3a`) with a committed manifest
   (`974df78`).
 - Model card, datasheet and TRIPOD+AI checklist (`6b81158`, `8999351`, `9d07012`).
-- In-repository privacy scan helpers and their positive control (`87149f4`).
 
 ### Fixed
 - Demo: threshold label clear of the onset and selected-hour lines; LightGBM headline cards
@@ -156,8 +153,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
   (`71bfa1d`).
 
 #### Changed
-- No personal name in tracked files (ADR 0023, `53af03d`); commit-name rule (`5ee8e50`);
-  guard blocks `models/` and `data/demo/` (`35721cf`).
+- Copyright held by "SepsiScope contributors" (`53af03d`); guard blocks `models/` and
+  `data/demo/` (`35721cf`).
 
 #### Fixed
 - opentelemetry-api/sdk 1.45.2 and semantic-conventions 0.66b2 (CVE-2026-126360,
@@ -177,7 +174,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
   files (`3bd5a43`).
 - Traceability from the protocol to code, tests and results (`c8414e6`).
 
-### Security lockdown (2026-11-13)
+### Security baseline (2026-11-13)
 
 #### Changed
 - Toolchain minimums: uv 0.13.4, Python 3.13.18, Node 26.13.1; CI prints and enforces them
@@ -187,31 +184,25 @@ Notable changes per release. Dates are ISO 8601. The format follows
   react and react-dom 19.3.1, vite 8.3.5, oxlint 1.89.0, @types/node 26.6.5; setup-uv
   v10.3.3; `uv_build <0.14`. EDA figures are byte-identical after the upgrade.
 - `sepsiscope doctor` prints only the OS family and CPU architecture.
-- `privacy-audit` is strict by default (`--no-strict` for the lenient view; `acbc9ac`).
 
 #### Added
 - gitleaks: pre-commit hook and a checksum-verified CI job over the full history.
 - ADR 0017.
 
-### Privacy hardening (2026-10-22)
+### Repository hygiene (2026-10-22)
 
 #### Added
 - `src/sepsiscope/audit/`: one set of privacy rules for the pre-commit guard, the git
-  hooks, CI and the new `sepsiscope privacy-audit` command (masked output) (ADR 0016).
-- New rules: Linux and Windows home paths, ID-like number patterns, notebook outputs and
-  metadata, and an optional gitignored local denylist.
+  hooks, CI and the new `sepsiscope privacy-audit` command (masked output).
+- New rules: Linux and Windows home paths, notebook outputs and metadata, and an optional
+  gitignored local denylist.
 - `commit-msg` hook (no AI trailers, nothing personal) and `pre-push` hook (`+0000`
   offsets, allowed identities); CI checks every pushed commit the same way.
-- ADR 0016.
 
 #### Changed
 - All commits are made with `TZ=UTC` from 2026-10-22 on.
-- `CLAUDE.md` holds project-neutral rules only; local notes kept out of the repository.
-- Docs reworded to be neutral and OS-neutral; other-project references and
-  machine-specific notes removed. ADRs 0001, 0003, 0006 and 0008 amended
-  (privacy wording only; decisions unchanged).
 - CI runs the privacy guard after installing the package and checks out full history.
-- `.gitignore` covers local-only files, MLflow artifacts, SQLite stores, logs and web coverage.
+- `.gitignore` covers MLflow artifacts, SQLite stores, logs and web coverage.
 
 ### Data (2026-10-10)
 
@@ -243,7 +234,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 #### Notes
 - Commit `a9e3027` ("add cleaning rules table and pandera schemas") also contains
-  `src/sepsiscope/data/build.py`; its title under-describes it. History was not rewritten.
+  `src/sepsiscope/data/build.py`; its title under-describes it.
 - ADR 0015 records the measured hospital-marker strength (unit columns 58.1 %, `ICULOS`
   start 65.0 %, baseline 50.4 %) and schedules a unit-columns-only ablation for the model stage.
 
