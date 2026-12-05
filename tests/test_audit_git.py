@@ -58,7 +58,6 @@ def test_clean_messages(message: str) -> None:
         ("feat: x\n\nGenerated with Exampletool", "'generated with' tool line"),
         ("feat: x\n\nsee https://exampletool" + ".example/chat/abc", "chat session URL"),
         (f"feat: x\n\nmail {FOREIGN}", "email address not allowed: z****@"),
-        ("feat: wait for exampletier " + "one", "listed wording"),
     ],
 )
 def test_blocked_messages(message: str, expected: str) -> None:

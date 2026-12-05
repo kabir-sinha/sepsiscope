@@ -56,12 +56,6 @@ def test_masking_helpers() -> None:
         (f"see {MAC_HOME}/file", "macOS home path"),
         (f"see {LINUX_HOME}", "Linux home path"),
         (f"see {WIN_HOME}\\file", "Windows home path"),
-        ("exampletier " + "three until later", "listed wording"),
-        ("waiting for exampletier " + "one", "listed wording"),
-        ("the exampletier " + "two", "listed wording"),
-        ("exampletier " + "four settings", "listed wording"),
-        ("exampletier " + "five pending", "listed wording"),
-        ("ID EXID-" + "123456", "ID shape"),
     ],
 )
 def test_generic_patterns_block(text: str, label: str) -> None:
@@ -91,11 +85,34 @@ def test_email_is_blocked_and_masked() -> None:
     assert FOREIGN_EMAIL not in problems[0]
 
 
-def test_lockfiles_are_exempt_from_wording_but_not_paths() -> None:
-    text = "token EXID-" + "123456 at " + MAC_HOME
-    problems = check_content("uv.lock", text.encode(), ())
-    assert not any("ID shape" in p for p in problems)
+# --- local pattern entries (re:) -----------------------------------------------------
+
+PATTERN = "re: " + r"\bzorb\w*\s+tier\b"  # invented wording, built from pieces
+
+
+def test_local_pattern_blocks_and_is_shown_by_number_only() -> None:
+    problems = _lines("the Zorb" + "lax Tier is on", denylist=("Quint", PATTERN))
+    assert problems == ["line 1: personal value from the local denylist (local pattern #1)"]
+
+
+def test_lockfiles_are_exempt_from_patterns_but_not_values_or_paths() -> None:
+    text = "zorb" + " tier Quint at " + MAC_HOME
+    problems = check_content("uv.lock", text.encode(), ("Quint", PATTERN))
+    assert not any("local pattern" in p for p in problems)
+    assert any("(Q****)" in p for p in problems)
     assert any("home path" in p for p in problems)
+
+
+def test_local_pattern_applies_to_binary_content() -> None:
+    raw = b"\xff\xfe\x00 zorb" + b" tier"
+    problems = check_content("x.bin", raw, (PATTERN,))
+    assert problems == ["personal value from the local denylist (local pattern #1)"]
+
+
+def test_invalid_local_pattern_fails_loudly(tmp_path: Path) -> None:
+    (tmp_path / DENYLIST_FILE).write_text("Quint\nre: (unclosed\n")
+    with pytest.raises(ValueError, match="entry 2 is not a valid regex"):
+        load_denylist(tmp_path)
 
 
 def test_utf16_and_binary_home_paths() -> None:

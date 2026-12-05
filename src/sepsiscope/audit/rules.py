@@ -1,5 +1,5 @@
-"""File rules: block personal paths, foreign emails, listed wording, IDs, env files,
-data, big files, screenshots, image metadata, notebook outputs and local denylist values.
+"""File rules: personal paths, foreign email addresses, environment files, data, large
+files, screenshots, image metadata, notebook outputs and local denylist values.
 
 Used by the pre-commit hook (``scripts/privacy_guard.py``), CI and ``privacy-audit``.
 Messages never contain the matched personal value in clear text.
@@ -13,12 +13,14 @@ from pathlib import Path, PurePosixPath
 from sepsiscope.audit.denylist import (
     ALLOWED_EMAIL,
     denied_values,
+    is_pattern,
+    label,
     load_attribution,
     load_denylist,
     name_allowed_on,
     strip_attribution,
 )
-from sepsiscope.audit.mask import mask, mask_email
+from sepsiscope.audit.mask import mask_email
 from sepsiscope.audit.notebook import check_notebook
 
 # Addresses that are not personal: placeholders and tool/bot identities.
@@ -29,7 +31,7 @@ ALLOWED_EMAIL_PATTERNS = (
 )
 MAX_BYTES = 1_000_000  # 1 MB
 DATA_SUFFIXES = {".psv", ".parquet", ".csv"}
-# MLflow SQLite stores and Optuna journal files (ADR 0022, plan P1): never committed.
+# MLflow SQLite stores and Optuna journal files (ADR 0022): never committed.
 STORE_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".journal"}
 
 # Built from pieces so this file does not trip its own rules.
@@ -41,19 +43,8 @@ OTHER_HOME_RES = (
     ("Linux home path", re.compile(r"(?<![\w.-])/" + r"home/[a-z_][a-z0-9_-]*")),
     ("Windows home path", re.compile(r"\b[A-Za-z]:\\+" + r"Users\\+[^\\\s]+", re.IGNORECASE)),
 )
-# Listed wording and ID shapes (placeholder rules; real values live in the local denylist).
-# Each pattern is split in two strings so this file does not match itself.
-TIER = "listed wording"
-WORDING_RES = (
-    (TIER, re.compile(r"\bexampletier\s+" + r"one\b", re.I)),
-    (TIER, re.compile(r"\bexampletier\s+" + r"two\b", re.I)),
-    (TIER, re.compile(r"\bexampletier\s+" + r"three\b", re.I)),
-    (TIER, re.compile(r"\bexampletier\s+" + r"four\b", re.I)),
-    (TIER, re.compile(r"\bexampletier\s+" + r"five\b", re.I)),
-    ("ID shape", re.compile(r"\bEXID-" + r"\d{6}\b")),
-)
-# Lockfiles hold hashes and package names: wording and ID shapes would only false-alarm.
-WORDING_EXEMPT = {"uv.lock", "web/package-lock.json"}
+# Lockfiles hold hashes and package names: local ``re:`` patterns would only false-alarm.
+PATTERN_EXEMPT = {"uv.lock", "web/package-lock.json"}
 # PNG chunks that can carry text, EXIF data or a timestamp.
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 # caBX: C2PA "content credentials", which can name the device, app or account.
@@ -131,25 +122,24 @@ def check_line(
     attribution: tuple[str, ...] = (),
 ) -> list[str]:
     """Text rules for one line. Messages are masked. ``allow_name_lines`` is only for history
-    blobs made before ADR 0023 (old copyright and author lines); never for tracked files.
-    ``attribution`` is the ADR 0025 demo text, accepted only in its one file."""
+    blobs made before 2026-11-15 (old copyright and author lines); never for tracked
+    files. ``attribution`` is the ADR 0025 demo text, accepted only in its one file."""
     problems: list[str] = []
     where = f"line {lineno}"
     if HOME_PREFIX in line:
         problems.append(f"{where}: absolute macOS home path ({HOME_PREFIX}...)")
-    for label, pattern in OTHER_HOME_RES:
+    for kind, pattern in OTHER_HOME_RES:
         if pattern.search(line):
-            problems.append(f"{where}: {label}")
+            problems.append(f"{where}: {kind}")
     for match in EMAIL_RE.finditer(line):
         if not _email_allowed(match.group(0)):
             problems.append(f"{where}: email address not allowed: {mask_email(match.group(0))}")
-    if PurePosixPath(name).as_posix() not in WORDING_EXEMPT:
-        for label, pattern in WORDING_RES:
-            if pattern.search(line):
-                problems.append(f"{where}: {label}")
     if denylist and not (allow_name_lines and name_allowed_on(name, line)):
-        for value in denied_values(strip_attribution(name, line, attribution), denylist):
-            problems.append(f"{where}: personal value from the local denylist ({mask(value)})")
+        patterns = PurePosixPath(name).as_posix() not in PATTERN_EXEMPT
+        text = strip_attribution(name, line, attribution)
+        for value in denied_values(text, denylist, patterns):
+            shown = label(value, denylist)
+            problems.append(f"{where}: personal value from the local denylist ({shown})")
     return problems
 
 
@@ -183,8 +173,14 @@ def check_content(
             problems.append(f"absolute macOS home path ({HOME_PREFIX}...) in non-UTF-8 content")
         lowered = raw.lower()
         for value in denylist:
-            if value.lower().encode("utf-8") in lowered:
-                problems.append(f"personal value from the local denylist ({mask(value)})")
+            if is_pattern(value):
+                pattern = value[len("re:") :].strip().encode()
+                hit = re.search(pattern, raw, re.IGNORECASE) is not None
+            else:
+                hit = value.lower().encode("utf-8") in lowered
+            if hit:
+                shown = label(value, denylist)
+                problems.append(f"personal value from the local denylist ({shown})")
         return problems
     for lineno, line in enumerate(text.splitlines(), start=1):
         problems.extend(check_line(name, lineno, line, denylist, allow_name_lines, attribution))

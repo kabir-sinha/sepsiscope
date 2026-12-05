@@ -13,8 +13,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from sepsiscope.audit.denylist import ALLOWED_EMAIL, denied_values
-from sepsiscope.audit.mask import mask, mask_email, mask_offset
+from sepsiscope.audit.denylist import ALLOWED_EMAIL, denied_values, label
+from sepsiscope.audit.mask import mask_email, mask_offset
 from sepsiscope.audit.rules import check_line
 
 ZERO_SHA = "0" * 40
@@ -132,7 +132,7 @@ def check_commit(
     for role, name in (("author", commit.author_name), ("committer", commit.committer_name)):
         if name not in allowed_names:
             problems += [
-                f"{role} name contains a personal value ({mask(v)})"
+                f"{role} name contains a personal value ({label(v, denylist)})"
                 for v in denied_values(name, denylist)
             ]
     author_is_bot = bool(BOT_EMAIL_RE.match(commit.author_email))
