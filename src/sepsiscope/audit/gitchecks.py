@@ -24,11 +24,9 @@ BOT_EMAIL_RE = re.compile(r"^\d+\+[\w-]+\[bot\]@users\.noreply\.github\.com$")
 GITHUB_COMMITTER = "noreply@github.com"
 
 CO_AUTHOR_RE = re.compile(r"^\s*co-authored-by\s*:", re.IGNORECASE)
-TOOL_NAMES = r"(exampletool)"
-# Trailer-shaped body lines ("Key: value") that name a listed tool, e.g. "Exampletool-Id: x".
-TOOL_TRAILER_RE = re.compile(rf"^\s*[\w-]*{TOOL_NAMES}[\w-]*\s*:|^\s*[\w-]+\s*:.*\b{TOOL_NAMES}\b", re.I)
-GENERATED_RE = re.compile(rf"generated\s+(with|by)\b.*\b{TOOL_NAMES}", re.IGNORECASE)
-SESSION_URL_RE = re.compile(r"exampletool\.example/", re.IGNORECASE)
+# Tool attribution footers ("Generated with [Name](https://...)"), whatever the tool.
+# Names that must never appear are local `re:` entries in the denylist.
+GENERATED_RE = re.compile(r"\bgenerated\s+(?:with|by)\s+\[[^\]]+\]\(https?://", re.IGNORECASE)
 EMAIL_IN_LINE_RE = re.compile(r"<([^>]+)>")
 # Conventional Commits subject: type(scope)!: summary, at most 72 characters.
 COMMIT_TYPES = frozenset(
@@ -52,12 +50,8 @@ def check_message(text: str, denylist: tuple[str, ...] = ()) -> list[str]:
             if not (email and BOT_EMAIL_RE.match(email.group(1))):
                 problems.append(f"{where}: Co-Authored-By trailer is not allowed")
             continue
-        if index > 0 and TOOL_TRAILER_RE.match(line):
-            problems.append(f"{where}: tool trailer is not allowed")
         if GENERATED_RE.search(line):
-            problems.append(f"{where}: 'generated with' tool line is not allowed")
-        if SESSION_URL_RE.search(line):
-            problems.append(f"{where}: chat session URL is not allowed")
+            problems.append(f"{where}: tool attribution line is not allowed")
         problems.extend(
             p.replace(f"line {index + 1}:", f"{where}:", 1)
             for p in check_line("COMMIT_EDITMSG", index + 1, line, denylist)

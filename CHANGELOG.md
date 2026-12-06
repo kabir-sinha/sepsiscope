@@ -13,8 +13,9 @@ Notable changes per release. Dates are ISO 8601. The format follows
   release.
 - ADR 0030: changes land on `main` by fast-forward only; GitHub's merge buttons are not
   used. `CONTRIBUTING.md` describes the steps.
-- ADR 0031: repository hygiene in one decision.
-  Personal wording rules moved from tracked code to the local denylist (`re:` entries).
+- ADR 0031: repository hygiene in one decision. Personal wording rules and the names
+  checked in commit messages moved from tracked code to the local denylist (`re:`
+  entries); CI keeps the generic co-author and attribution-line checks.
 
 ### Changed
 - New tagline, "See sepsis coming." with the sub-line "Hour-by-hour ICU sepsis risk that
