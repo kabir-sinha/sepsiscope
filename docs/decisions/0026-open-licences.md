@@ -3,7 +3,7 @@
 **Date:** 2026-11-16 · **Status:** Accepted · **Supersedes** ADR 0003 ·
 **Does not change** `docs/protocol.md`
 **Amended:** 2026-11-16, before publication: the code licence changed from MIT (first
-draft of this ADR, commit `e8891bb`, before publication) to Apache-2.0.
+draft of this ADR, commit `9f1587d`, before publication) to Apache-2.0.
 
 ## Context
 ADR 0003 kept all rights reserved during development and noted that an

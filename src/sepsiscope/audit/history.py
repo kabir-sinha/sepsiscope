@@ -28,7 +28,7 @@ UTC_REQUIRED_FROM = datetime(2026, 10, 22, tzinfo=UTC)
 NAME_LINES_ALLOWED_BEFORE = datetime(2026, 11, 15, tzinfo=UTC)
 # Commits up to and including this one keep their old author name; the name rule applies
 # to every later commit.
-OLD_NAMES_UNTIL = "28207fd5fd52f3d7b2cc150e1db5216e162e6edf"
+OLD_NAMES_UNTIL = "3b675d0f9dc70138d3d298c3d913a9d457236ed6"
 LINE_PREFIX_RE = re.compile(r"^line \d+: ")
 
 

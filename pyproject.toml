@@ -1,6 +1,6 @@
 [project]
 name = "sepsiscope"
-version = "1.2.0"
+version = "1.2.1"
 description = "See sepsis coming: hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert (research prototype, PhysioNet/CinC 2019)."
 readme = "README.md"
 license = "Apache-2.0"

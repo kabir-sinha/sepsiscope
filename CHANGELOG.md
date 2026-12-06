@@ -5,41 +5,40 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] – 2026-12-06
+
 ### Added
-- Community health files: `CODE_OF_CONDUCT.md` (adapted from the Contributor Covenant
-  2.1), `CONTRIBUTING.md`, `ACCESSIBILITY.md`, issue forms with a privacy confirmation, a
-  pull-request template, and a security contact link in place of blank issues.
+- Community files: code of conduct (Contributor Covenant 2.1), contributing guide,
+  accessibility notes, issue forms and a pull-request template.
 - README links to the demonstration video and the presentation attached to the v1.2.0
   release.
-- ADR 0030: changes land on `main` by fast-forward only; GitHub's merge buttons are not
-  used. `CONTRIBUTING.md` describes the steps.
-- ADR 0031: repository hygiene in one decision. Personal wording rules and the names
-  checked in commit messages moved from tracked code to the local denylist (`re:`
-  entries); CI keeps the generic co-author and attribution-line checks.
+- ADR 0030: changes land on `main` by fast-forward only.
+- ADR 0031: repository hygiene in one decision.
 
 ### Changed
-- New tagline, "See sepsis coming." with the sub-line "Hour-by-hour ICU sepsis risk that
-  holds up at hospitals it has never seen, with a reason behind every alert.", in the
-  README, the demo header and meta description, `pyproject.toml`, `CITATION.cff` and the
-  model card. The README's "research prototype, not for clinical use" notice moved into
-  the limitations paragraph.
-- README quick start: uv 0.13.
+- New tagline, "See sepsis coming.", in the README, the demo, the package metadata,
+  `CITATION.cff` and the model card.
+- Dependencies: numpy 2.5.5, pandas 3.1.1, shap 0.54.1, optuna 5.1.0, fastapi 0.165.0,
+  httpx 0.29.0, pandera 0.36.0 and other minor and patch updates; web: vite 8.4.0,
+  oxlint 1.95.0; setup-uv v10.4.0. All 91 result files re-create byte-identically.
+- Personal wording rules and the names checked in commit messages moved from tracked code
+  to each contributor's local denylist (`re:` entries); CI keeps the generic co-author and
+  attribution-line checks.
 - The byte-check manifest is now `reports/manifest.json`.
+- README quick start: uv 0.13.
 
 ### Fixed
-- `docs/data_manifest.md`: the file and byte counts are in their own cells again (40,336
-  files, 255,057,484 bytes, with the per-set split).
-- CI tests the pull request's head commit instead of GitHub's synthetic merge commit,
-  which carried a local time zone and failed the commit-offset test.
-- The network-guard test skips its IPv6 case on machines that cannot create IPv6 sockets
-  (`EAFNOSUPPORT`); the IPv4 case stays strict.
+- `docs/data_manifest.md`: file and byte counts are in their own cells again.
+- `reports/features/feature_schema.json` records the `unit_columns` switch, like the
+  model schemas.
+- CI tests the pull request's head commit instead of GitHub's synthetic merge commit.
+- The network-guard test skips its IPv6 case on machines without IPv6 sockets; the IPv4
+  case stays strict.
 - CI's privacy check of pull-request text skips the body of Dependabot pull requests,
-  which quotes upstream release notes (PR #3 failed on a word in pandera's notes); the
-  branch name and title are still checked. Covered by `tests/test_ci_workflow.py`.
-- `reports/features/feature_schema.json` now records the `unit_columns` switch, like the
-  model schemas; it had been written before that switch existed. The byte-check manifest
-  is updated to match; the other 90 files re-create byte-identically with the updated
-  numpy, pandas, shap and optuna.
+  which quotes upstream release notes; the branch name and title are still checked.
+
+### Security
+- filelock 4.3.0 (transitive dependency).
 
 ## [1.2.0] – 2026-11-30
 
@@ -55,19 +54,19 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ### Changed
 - Dependabot checks monthly and opens one grouped minor + patch PR per ecosystem (ADR 0028,
-  `93565c4`).
+  `fc62385`).
 - Dependencies: ruff 0.17.5, typer 0.29.1, fastapi 0.162.6, types-pyyaml
-  6.0.12.20261113, hypothesis 6.170.15 and vite 8.3.8 (`c53ed53`, `43dfbe4`, `932cd7b`,
-  `55c2c06`, `635f2be`).
+  6.0.12.20261113, hypothesis 6.170.15 and vite 8.3.8 (`bb1fba8`, `f46c7fd`, `5a7ffab`,
+  `1e2ceff`, `f77b423`).
 - Documentation is organised per release.
 - `SECURITY.md` covers supported versions, scope and what to include in a report.
 - Package version aligned with the release tags (was `0.1.0` in `pyproject.toml`).
 
 ### Fixed
-- Demo: singular wording for counts of one ("1 hour", "1 false alarm"; `0ffb0ed`).
-- Demo: the selected patient and hour are kept when switching tabs (`2e4d65b`).
+- Demo: singular wording for counts of one ("1 hour", "1 false alarm"; `fd0620c`).
+- Demo: the selected patient and hour are kept when switching tabs (`773ded5`).
 - CI commit check: when the previous tip is not in the checkout, every commit reachable
-  from the pushed tip is checked instead of failing (`b3a2cc7`).
+  from the pushed tip is checked instead of failing (`d68d3b0`).
 
 ### Removed
 - `sepsiscope report`, a placeholder command that did nothing.
@@ -75,12 +74,12 @@ Notable changes per release. Dates are ISO 8601. The format follows
 ## [1.1.1] – 2026-11-16
 
 ### Changed
-- Results section renamed "Stress tests" (`4832915`); README in a plainer, factual tone
-  (`189cfa8`).
+- Results section renamed "Stress tests" (`cf7fc15`); README in a plainer, factual tone
+  (`53c426d`).
 - Dependency updates from Dependabot, applied and tested locally: fastapi 0.162.2, typer
-  0.29.0, ruff 0.17.4 and the web dependencies (`77f88d4`, `f6b75d2`, `3c77300`,
-  `6499fb6`).
-- Dependabot holds major updates of pyarrow and duckdb (ADR 0027, `57fcee1`).
+  0.29.0, ruff 0.17.4 and the web dependencies (`c640bbc`, `c95741f`, `c74ba68`,
+  `511c415`).
+- Dependabot holds major updates of pyarrow and duckdb (ADR 0027, `f5ebea9`).
 
 ## [1.1.0] – 2026-11-16 — public release
 
@@ -105,78 +104,77 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ### Added
 - One exact "Built by" + first-name byline on the demo header, allowed by the privacy
-  rules in that file only (ADR 0025, `c5ff427`).
+  rules in that file only (ADR 0025, `94337d0`).
 - Results tab section "Robustness checks" (now "Stress tests"), built from the committed
-  band, deferral and budget files (`aac2c42`).
+  band, deferral and budget files (`ce9a97b`).
 
 ### Fixed
 - Verdict for alerts before and after the early-warning window but not in it
-  (`early_and_late`; `17d0dc8`).
+  (`early_and_late`; `56a4e9b`).
 - In-chart labels placed clear of lines, alert dots and each other on every chart
-  (`6dbfb4f`, `f8a28a3`).
-- Phone layout at 375 px and a meta description (`577d2dd`); verdict badges wrap inside
-  the patient cards (`7054d1b`).
+  (`7fa0b27`, `26b5e06`).
+- Phone layout at 375 px and a meta description (`4231706`); verdict badges wrap inside
+  the patient cards (`2c26c69`).
 
 ## [1.0.0] – 2026-11-15 — robustness checks and reporting
 
 ### Added
-- ADR 0024 with pass/fail criteria fixed before any result (`dde30a4`).
-- `sepsiscope analyses bands`: metrics within ICU-stay bands (`ddc9a33`, `f006de4`;
-  results `f4916f9`).
-- `sepsiscope analyses deferral`: class-conditional conformal deferral (`2be5261`,
-  `7840b03`; results `99db7b1`).
+- ADR 0024 with pass/fail criteria fixed before any result (`ed3a141`).
+- `sepsiscope analyses bands`: metrics within ICU-stay bands (`e2b211f`, `4bb316a`;
+  results `6949e07`).
+- `sepsiscope analyses deferral`: class-conditional conformal deferral (`9a79f15`,
+  `4a58f32`; results `85a73cd`).
 - `sepsiscope analyses budgets`: 2/5/10 % alert budgets, lead-time distribution and
-  subgroup CIs (`25806cd`, `98b5d88`; results `0f7e53c`).
+  subgroup CIs (`6d9d0c0`, `ce8f8ec`; results `37e90ba`).
 - `sepsiscope reproduce`: every result from the verified dataset in one command
-  (`1a9fa39`); byte-identical re-run check (`4303b3a`) with a committed manifest
-  (`974df78`).
-- Model card, datasheet and TRIPOD+AI checklist (`6b81158`, `8999351`, `9d07012`).
+  (`5706800`); byte-identical re-run check (`b7d9a10`) with a committed manifest
+  (`a1ffa83`).
+- Model card, datasheet and TRIPOD+AI checklist (`41aff47`, `355b446`, `2a528e9`).
 
 ### Fixed
 - Demo: threshold label clear of the onset and selected-hour lines; LightGBM headline cards
-  match the others (`d26f621`, `85ad73b`).
+  match the others (`707d8cc`, `7488320`).
 
 ## Pre-1.0 development
 
 ### Model, trust layer and demo (2026-11-13 to 2026-11-14)
 
 #### Added
-- ADR 0022 (`28207fd`).
-- LightGBM model and `sepsiscope train` (`adaf2d3`); Optuna tuning per ADR 0021 with the
-  tuned parameters committed (`fa80252`, `17693a0`).
+- ADR 0022 (`3b675d0`).
+- LightGBM model and `sepsiscope train` (`e8a48cc`); Optuna tuning per ADR 0021 with the
+  tuned parameters committed (`a4ed0f3`, `f458936`).
 - Calibration (Platt headline, isotonic sensitivity) and per-alert explanations
-  (`8aa1efa`, `fd11d65`).
+  (`ba05d49`, `62227c1`).
 - LightGBM in `sepsiscope evaluate` with paired difference CIs; results and explanation
-  summaries (`5b19d94`, `885cafd`).
-- Ablation feature sets, ablation runner and hospital drift summary (`89b4cf3`,
-  `4aee807`); post-hoc exploratory analysis (`0ae5993`).
-- MLflow tracking without personal paths (`268ed78`).
+  summaries (`1481111`, `c2377d9`).
+- Ablation feature sets, ablation runner and hospital drift summary (`a5dba2c`,
+  `c096b57`); post-hoc exploratory analysis (`b724bb3`).
+- MLflow tracking without personal paths (`65f861f`).
 - Local demo: data, API on 127.0.0.1 with security headers, verdict rules, what-if
   budgets, and the React dashboard with replay, reasons panel, results, dark mode and
-  self-hosted IBM Plex fonts (`dd309c1` to `a8df413`); WCAG 2.2 contrast check
-  (`71bfa1d`).
+  self-hosted IBM Plex fonts (`1c0f6b7` to `b35b858`); WCAG 2.2 contrast check
+  (`b976b72`).
 
 #### Changed
-- Copyright held by "SepsiScope contributors" (`53af03d`); guard blocks `models/` and
-  `data/demo/` (`35721cf`).
+- Copyright held by "SepsiScope contributors" (`49bee5a`); guard blocks `models/` and
+  `data/demo/` (`64d683b`).
 
 #### Fixed
 - opentelemetry-api/sdk 1.45.2 and semantic-conventions 0.66b2 (CVE-2026-126360,
-  `a4c7efa`); 500 errors keep the security headers (`503be85`); independent scan fixes
-  (`0f75ed5`, `8ab0604`).
+  `74e2084`); 500 errors keep the security headers (`9742250`).
 
 ### Features, baselines and evaluation (2026-11-13)
 
 #### Added
 - ADRs 0018-0021: NEWS2 oxygen item, strict external validation as the headline,
-  deferral metrics, tuning protocol (`4e083ba`).
-- Causal hourly features with a tracked feature schema (`6b0b659`).
+  deferral metrics, tuning protocol (`a0fd448`).
+- Causal hourly features with a tracked feature schema (`fa347e5`).
 - Baselines: modified NEWS2 (max 17), SIRS, modified qSOFA (max 2) and logistic regression
-  (`4eab545`, `feb25ea`).
-- Metrics library with hand-computed fixtures (`e49ac67`).
+  (`8c9f650`, `0cf4f9b`).
+- Metrics library with hand-computed fixtures (`cf4026b`).
 - `sepsiscope evaluate`: strict external validation, deployment adaptation and result
-  files (`3bd5a43`).
-- Traceability from the protocol to code, tests and results (`c8414e6`).
+  files (`3ed3ce4`).
+- Traceability from the protocol to code, tests and results (`2034969`).
 
 ### Security baseline (2026-11-13)
 
@@ -237,7 +235,7 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - Config: new `paths.splits_dir`.
 
 #### Notes
-- Commit `a9e3027` ("add cleaning rules table and pandera schemas") also contains
+- Commit `84ad6cc` ("add cleaning rules table and pandera schemas") also contains
   `src/sepsiscope/data/build.py`; its title under-describes it.
 - ADR 0015 records the measured hospital-marker strength (unit columns 58.1 %, `ICULOS`
   start 65.0 %, baseline 50.4 %) and schedules a unit-columns-only ablation for the model stage.
