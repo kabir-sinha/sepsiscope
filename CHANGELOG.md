@@ -5,6 +5,9 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Documentation wording and structure.
+
 ## [1.2.1] – 2026-12-06
 
 ### Added
