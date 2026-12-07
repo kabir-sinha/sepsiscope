@@ -98,3 +98,7 @@ rebase it locally with `TZ=UTC` and push it again; for a Dependabot pull request
 ## Licence
 By contributing you agree that your code is licensed under Apache-2.0 and your
 documentation, figures and results under CC BY 4.0 (see the README, "Licence").
+
+## Troubleshooting
+- If a browser's HTTPS-only mode blocks the local demo on plain-HTTP localhost, open the
+  address in a normal window.

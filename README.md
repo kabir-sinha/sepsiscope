@@ -154,9 +154,6 @@ and hashes only). After a re-run, this compares them (only the commit hash insid
 uv run python scripts/byte_check.py --compare reports/manifest.json
 ```
 
-If a browser's HTTPS-only mode blocks plain-HTTP localhost, open the address in a normal
-window.
-
 ## Documentation
 
 - [Model card](docs/model_card.md) · [Datasheet](docs/datasheet.md) · [TRIPOD+AI checklist](docs/tripod_ai.md)
