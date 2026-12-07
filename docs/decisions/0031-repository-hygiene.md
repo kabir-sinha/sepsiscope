@@ -17,8 +17,9 @@ when the protocol and the pre-registered criteria were written must stay trustwo
   addresses other than the project's noreply address, `@example.*` placeholders and GitHub
   bot addresses.
 - **Commits.** Author and committer use the noreply address (or a GitHub bot identity);
-  dates carry a `+0000` offset; subjects follow Conventional Commits (at most 72
-  characters); no co-author trailers (GitHub bots excepted) or tool attribution lines.
+  dates use UTC timestamps (`+0000`), for a reproducible history; subjects follow
+  Conventional Commits (at most 72 characters); no co-author trailers (GitHub bots
+  excepted) or tool attribution lines.
   Changes land by fast-forward (ADR 0030).
 - **Local values.** Each contributor may keep personal values and patterns in a gitignored
   `.privacy-denylist.local`; the same hooks and the audit apply it, CI never sees it.

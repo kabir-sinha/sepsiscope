@@ -2,7 +2,7 @@
 
 One short file per decision: context, decision, alternatives, consequences, sources.
 Format after [Michael Nygard's ADRs](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
-A decision is changed by a new ADR that supersedes it, never by editing history.
+A decision is changed by a new ADR that supersedes it; editorial fixes keep the decision unchanged.
 
 ## Start here: the eight key decisions
 
