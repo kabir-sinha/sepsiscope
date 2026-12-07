@@ -59,7 +59,7 @@ them on every commit and **blocks**:
 - files over 1 MB (also `check-added-large-files --maxkb=1000`)
 - PNG files that carry text, EXIF or time metadata chunks
 - notebooks with outputs, execution counts, cell metadata or environment metadata
-- values from the optional local denylist (below)
+- values from an optional local pattern file (below)
 
 `detect-private-key` blocks committed private keys. Two more hooks (installed by
 `uv run pre-commit install`):
@@ -72,15 +72,7 @@ them on every commit and **blocks**:
 CI runs the file rules over every tracked file and the commit check over the pushed range,
 so `git commit --no-verify` or `git push --no-verify` still fails CI.
 
-### Local denylist
-
-A contributor may keep personal values and patterns in a gitignored
-`.privacy-denylist.local`: one per line, `#` starts a comment, and a line `re: <regex>` is a
-pattern (lockfiles are exempt from patterns). Values match as whole words, case-insensitive.
-The hooks and `privacy-audit` apply the file; CI does not. Output never shows a matched
-value. Personal names are denied in every tracked file (ADR 0031), with one exception: the
-demo byline "Built by" + first name in `web/src/App.tsx` (ADR 0025), which
-`tests/test_attribution.py` checks.
+Contributors may keep extra local patterns in a gitignored file.
 
 ### Full audit
 
@@ -88,11 +80,7 @@ demo byline "Built by" + first name in `web/src/App.tsx` (ADR 0025), which
 messages, identities, offsets and ref names, and prints masked output. It is strict by
 default: any finding fails.
 
-### Commit timezone
-
-Every commit is made with `TZ=UTC` so it does not record the local timezone. For your own
-commits, a repo-local alias helps: `git config --local alias.c '!TZ=UTC git commit'`, then
-`git c -m "..."`.
+Commits use UTC timestamps.
 
 ### How to check the guardrails yourself
 
