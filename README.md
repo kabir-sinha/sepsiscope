@@ -6,6 +6,8 @@
 
 Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert.
 
+**Research prototype — not for clinical use.**
+
 [Demonstration video](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Demonstration-Video.mp4) · [Presentation (PDF)](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Presentation.pdf)
 
 ![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk crosses the 4.96 % alert threshold at hour 9, inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
@@ -17,8 +19,8 @@ and tested, with its alert threshold unchanged, on the other hospital, under a f
 of alerts in 5 % of patient-hours. Every alert comes with its reasons, and an interactive
 demo replays real ICU stays hour by hour next to the bedside NEWS2 score. The evaluation
 rules were fixed in advance (the protocol before the data was downloaded), and the whole
-analysis re-runs from one command into byte-identical files (result files; see
-[Reproducibility](#reproducibility) for the documented exceptions).
+analysis re-runs from one command into byte-identical result files
+([details](#reproducibility)).
 
 ## Key results
 
