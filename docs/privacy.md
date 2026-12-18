@@ -30,7 +30,7 @@ Checked on 2026-10-10 against each tool's own docs or source.
 
 | Tool | Collects by default? | Status here | How |
 |---|---|---|---|
-| MLflow 3.17 | Yes (anonymous usage, since 3.2) | **Off** | `src/sepsiscope/_privacy.py` sets `MLFLOW_DISABLE_TELEMETRY=true` and `DO_NOT_TRACK=true` before mlflow can be imported; CI sets them too. `tests/test_privacy.py` proves the telemetry client is `None` in a clean subprocess where MLflow's own CI/pytest auto-detection is **not** triggered. ([MLflow source: `mlflow/telemetry/utils.py`](https://github.com/mlflow/mlflow/blob/v3.17.0/mlflow/telemetry/utils.py)) |
+| MLflow 3.18 | Yes (anonymous usage, since 3.2) | **Off** | `src/sepsiscope/_privacy.py` sets `MLFLOW_DISABLE_TELEMETRY=true` and `DO_NOT_TRACK=true` before mlflow can be imported; CI sets them too. `tests/test_privacy.py` proves the telemetry client is `None` in a clean subprocess where MLflow's own CI/pytest auto-detection is **not** triggered. ([MLflow source: `mlflow/telemetry/utils.py`](https://github.com/mlflow/mlflow/blob/v3.18.0/mlflow/telemetry/utils.py)) |
 | MLflow "agent hint" | Local log line containing an absolute path (username) | **Off** | `MLFLOW_DISABLE_AGENT_HINT=1` in `_privacy.py` and CI |
 | uv | No telemetry setting exists | n/a | Sends a standard installer User-Agent to PyPI when downloading, like pip |
 | npm 11 | No telemetry | n/a | `npm audit` sends the dependency tree (package names/versions, nothing personal) to the npm registry |
@@ -59,28 +59,26 @@ them on every commit and **blocks**:
 - files over 1 MB (also `check-added-large-files --maxkb=1000`)
 - PNG files that carry text, EXIF or time metadata chunks
 - notebooks with outputs, execution counts, cell metadata or environment metadata
-- values from an optional local pattern file (below)
+- values from an optional local pattern file (gitignored; contributors may keep extra
+  local patterns there)
 
 `detect-private-key` blocks committed private keys. Two more hooks (installed by
 `uv run pre-commit install`):
 
 - **commit-msg:** no `Co-Authored-By` trailer (GitHub bot co-authors excepted), no tool
   attribution lines, nothing personal.
-- **pre-push:** every outgoing commit must have `+0000` author and committer offsets, the
-  noreply address (or a GitHub bot identity) and a clean message.
+- **pre-push:** every outgoing commit must have `+0000` author and committer offsets
+  (commits use UTC timestamps), the noreply address (or a GitHub bot identity) and a clean
+  message.
 
 CI runs the file rules over every tracked file and the commit check over the pushed range,
 so `git commit --no-verify` or `git push --no-verify` still fails CI.
-
-Contributors may keep extra local patterns in a gitignored file.
 
 ### Full audit
 
 `uv run sepsiscope privacy-audit` scans the tracked files, every blob in history, commit
 messages, identities, offsets and ref names, and prints masked output. It is strict by
 default: any finding fails.
-
-Commits use UTC timestamps.
 
 ### How to check the guardrails yourself
 
