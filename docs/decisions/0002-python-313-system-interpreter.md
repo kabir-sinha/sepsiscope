@@ -14,6 +14,7 @@ All key packages ship macOS arm64 wheels for CPython 3.13. `dcurves` 1.1.7 decla
   CI (which has no system 3.13) may fall back to a uv-managed build.
 - `[tool.uv] required-version = ">=0.12.24,<0.13"`: the same uv minor locally and in CI
   (setup-uv reads this), so the lockfile format cannot drift.
+- Minimums since raised by ADR 0017 (uv 0.13.4+, Python 3.13.18+).
 
 ## Alternatives
 `only-system` (CI would fail without a system 3.13); a uv-managed interpreter locally

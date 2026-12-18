@@ -22,7 +22,7 @@ A decision is changed by a new ADR that supersedes it; editorial fixes keep the 
 | # | Decision | Status |
 |---|---|---|
 | [0001](0001-reuse-before-install.md) | Minimal toolchain: uv and libomp | Accepted |
-| [0002](0002-python-313-system-interpreter.md) | Python 3.13 via uv | Accepted |
+| [0002](0002-python-313-system-interpreter.md) | Python 3.13 via uv | Accepted (minimums updated by 0017) |
 | [0003](0003-licence-all-rights-reserved.md) | No open-source licence during development | Superseded by 0026 |
 | [0004](0004-models-as-text-never-pickle.md) | Models as LightGBM text + JSON; never pickle/joblib | Accepted |
 | [0005](0005-openmp-single-process-smoke.md) | libomp + single-process OpenMP smoke test | Accepted |
