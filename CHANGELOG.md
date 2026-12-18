@@ -7,6 +7,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ### Changed
 - Documentation wording and structure.
+- Dependencies: setup-uv 10.4.2, setup-node 7.2.0; web: vite 8.4.1, oxlint 1.96.0,
+  @vitejs/plugin-react 6.3.1.
 
 ## [1.2.1] – 2026-12-06
 
@@ -24,9 +26,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - Dependencies: numpy 2.5.5, pandas 3.1.1, shap 0.54.1, optuna 5.1.0, fastapi 0.165.0,
   httpx 0.29.0, pandera 0.36.0 and other minor and patch updates; web: vite 8.4.0,
   oxlint 1.95.0; setup-uv v10.4.0. All 91 result files re-create byte-identically.
-- Personal wording rules and the names checked in commit messages moved from tracked code
-  to each contributor's local denylist (`re:` entries); CI keeps the generic co-author and
-  attribution-line checks.
+- Message checks can read extra patterns from an optional local file; CI keeps the generic
+  co-author and attribution-line checks.
 - The byte-check manifest is now `reports/manifest.json`.
 - README quick start: uv 0.13.
 
