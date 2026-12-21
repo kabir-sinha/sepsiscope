@@ -86,6 +86,8 @@
  "reports/results/paired_B2A.json": "bd96581ece15573c15196c1754b93f34110aa43bfd403eb33785ba6aa4563b5f",
  "reports/results/qsofa_A2B.json": "dd2fce61800a70fb9d1e7fbcd5c3ad5caafd558607822421b334290d8ff77635",
  "reports/results/qsofa_B2A.json": "f0cbe24834301aea6e885d63ace8822a66d545ccce3049600c9dabb2ef83ea6b",
+ "reports/results/shortcut_A2B.json": "8eaf82108bb25e9d873e465ae64d65acde4ee8a159f78ec6ebf0cd8ac96f0ee5",
+ "reports/results/shortcut_B2A.json": "c1961ba3401dcbc7ac2aeb2569acdbc955ab916750b4182160be49a3be343665",
  "reports/results/sirs_A2B.json": "f2776239fd098cf0557fc75b49dfca220578d4b1e968a06e0f2cff87d2f9056e",
  "reports/results/sirs_B2A.json": "4e2e155feeb749398c8958966075453addabfef0482ad96331b46ef475f8fc7b",
  "reports/tuning/lgbm_A2B.json": "17a2574876bb8f9d26bd045b1fbf24e57956e8786f2098c9d010bbd47bda9d42",

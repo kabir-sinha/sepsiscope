@@ -1,0 +1,363 @@
+{
+ "direction": "A2B",
+ "source": "A",
+ "target": "B",
+ "analysis": "POST-HOC, EXPLORATORY: how much of the skill is time in the ICU (ADR 0032)",
+ "status": "post-hoc, exploratory; the protocol, headline model, threshold and results are unchanged and remain primary",
+ "alarm_budget": 0.05,
+ "seed": 42,
+ "bootstrap_resamples": 1000,
+ "definitions": {
+  "clock": "score = recorded hour index t (0-based row within the patient); threshold = metrics.budget_threshold on the source validation patients at the alarm budget",
+  "event_metric_patients": "septic patients not positive from row 0 (as event_metrics)",
+  "onset": "first label-1 row + 6, in recorded hours",
+  "timely_detection": "protocol event metric: >= 1 alert in [onset - 12, onset]",
+  "first_alert_before_window": "timely detections whose first-ever alert is before onset - 12",
+  "first_alert_in_window": "timely detections whose first-ever alert is in [onset - 12, onset - 1]",
+  "first_alert_at_onset": "timely detections whose first-ever alert is at onset",
+  "new_episode_in_window": "timely detections with an alert episode (alert at h, none at h - 1 or h = 0) starting in [onset - 12, onset - 1]",
+  "first_alert_lead_hours": "onset - first-ever alert hour, over timely detections",
+  "brier": "mean squared difference between the Platt probability and the hourly label",
+  "calibration_intercept": "a in logit P(y) = a + logit(p) (slope fixed at 1)",
+  "calibration_slope": "b in logit P(y) = a + b logit(p) (joint Newton fit)",
+  "alerting_hours_gap": "mean predicted probability minus observed label rate over alerting hours",
+  "cooldown": "an alerting hour notifies only if no notification in the previous k hours; k = 0 notifies every alerting hour",
+  "cooldown_timely": "event-metric patients with >= 1 notification in [onset - 12, onset - 1]",
+  "false_notifications_per_100_patient_days": "notifications in never-septic patients per 100 of their patient-days"
+ },
+ "time_only_control": {
+  "clock": {
+   "threshold_hour": 62.0,
+   "source_validation_alert_rate": 0.04994298889385855,
+   "patients": 20000,
+   "septic_patients": 1142,
+   "septic_from_row_zero": 223,
+   "rows": 761995,
+   "point": {
+    "auroc": 0.6279910986996365,
+    "auprc": 0.047704000874680616,
+    "utility": 0.22622252199773138,
+    "alert_rate": 0.051035767951233275,
+    "timely_sensitivity": 0.38737758433079433,
+    "median_lead_hours": 12.0,
+    "false_alerts_per_100_patient_days": 47.03944574104923,
+    "row0_timely_sensitivity": 0.0
+   },
+   "ci95": {
+    "auroc": [
+     0.6092343376860239,
+     0.6473435071812252
+    ],
+    "auprc": [
+     0.04284007797956475,
+     0.054580916676673315
+    ],
+    "utility": [
+     0.2033666045792715,
+     0.25165405157056353
+    ],
+    "alert_rate": [
+     0.04569921240594133,
+     0.056321099962659486
+    ],
+    "timely_sensitivity": [
+     0.3568418769265898,
+     0.41950056560070387
+    ],
+    "median_lead_hours": [
+     12.0,
+     12.0
+    ],
+    "false_alerts_per_100_patient_days": [
+     38.662093028294535,
+     57.07228038656632
+    ],
+    "row0_timely_sensitivity": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "lgbm": {
+   "threshold": 0.07524788857023655,
+   "source_validation_alert_rate": 0.04999968502151303,
+   "matches_committed_headline": true,
+   "patients": 20000,
+   "septic_patients": 1142,
+   "septic_from_row_zero": 223,
+   "rows": 761995,
+   "point": {
+    "auroc": 0.8004112221935776,
+    "auprc": 0.06958098351256221,
+    "utility": 0.22615078026795857,
+    "alert_rate": 0.04848981948700451,
+    "timely_sensitivity": 0.4015233949945593,
+    "median_lead_hours": 12.0,
+    "false_alerts_per_100_patient_days": 48.06226774496832,
+    "row0_timely_sensitivity": 0.004484304932735426
+   },
+   "ci95": {
+    "auroc": [
+     0.7897221275233818,
+     0.8108726413956221
+    ],
+    "auprc": [
+     0.06282476312406943,
+     0.07955621899158913
+    ],
+    "utility": [
+     0.20445490042790135,
+     0.25112842776605393
+    ],
+    "alert_rate": [
+     0.04348946589631856,
+     0.053640737597506025
+    ],
+    "timely_sensitivity": [
+     0.37186092019170064,
+     0.4332042552233536
+    ],
+    "median_lead_hours": [
+     12.0,
+     12.0
+    ],
+    "false_alerts_per_100_patient_days": [
+     39.60713566665963,
+     57.579147420698
+    ],
+    "row0_timely_sensitivity": [
+     0.0,
+     0.014355792234081706
+    ]
+   }
+  },
+  "utility_difference_lgbm_minus_clock": {
+   "point": -7.174172977281179e-05,
+   "ci95": [
+    -0.009004333115241344,
+    0.008950661327560663
+   ],
+   "share_of_resamples_above_0": 0.499
+  }
+ },
+ "onset_bands": [
+  {
+   "onset_hours": [
+    0,
+    24
+   ],
+   "patients": 260,
+   "lgbm": {
+    "timely_detections": 2,
+    "sensitivity": 0.007692307692307693,
+    "ci95": [
+     0.0,
+     0.01923262548262548
+    ]
+   },
+   "clock": {
+    "timely_detections": 0,
+    "sensitivity": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "onset_hours": [
+    24,
+    48
+   ],
+   "patients": 208,
+   "lgbm": {
+    "timely_detections": 0,
+    "sensitivity": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "clock": {
+    "timely_detections": 0,
+    "sensitivity": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "onset_hours": [
+    48,
+    96
+   ],
+   "patients": 234,
+   "lgbm": {
+    "timely_detections": 152,
+    "sensitivity": 0.6495726495726496,
+    "ci95": [
+     0.5901563798443756,
+     0.7095435684647303
+    ]
+   },
+   "clock": {
+    "timely_detections": 139,
+    "sensitivity": 0.594017094017094,
+    "ci95": [
+     0.5323253052917233,
+     0.654554367201426
+    ]
+   }
+  },
+  {
+   "onset_hours": [
+    96,
+    null
+   ],
+   "patients": 217,
+   "lgbm": {
+    "timely_detections": 215,
+    "sensitivity": 0.9907834101382489,
+    "ci95": [
+     0.9763004965019183,
+     1.0
+    ]
+   },
+   "clock": {
+    "timely_detections": 217,
+    "sensitivity": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "first_alert": {
+  "timely_detections": 369,
+  "first_alert_before_window": 299,
+  "first_alert_before_window_share": 0.8102981029810298,
+  "first_alert_in_window": 68,
+  "first_alert_at_onset": 2,
+  "new_episode_in_window": 109,
+  "median_first_alert_lead_hours": 44.0
+ },
+ "calibration": {
+  "brier": 0.013916782361376058,
+  "calibration_intercept": -0.32591521361245956,
+  "calibration_slope": 0.8781824161097842,
+  "alerting_hours": 36949,
+  "alerting_mean_predicted": 0.16570294509844924,
+  "alerting_observed_rate": 0.08917697366640505,
+  "alerting_gap": 0.07652597143204419,
+  "alerting_gap_ci95": [
+   0.06420114140885172,
+   0.08716720698219413
+  ]
+ },
+ "cooldown": [
+  {
+   "k_hours": 0,
+   "notifications": 36949,
+   "false_notifications": 13909,
+   "false_notifications_per_100_patient_days": 48.06226774496832,
+   "false_notifications_per_100_patient_days_ci95": [
+    39.60713566665963,
+    57.579147420698
+   ],
+   "event_metric_patients": 919,
+   "timely_detections": 367,
+   "sensitivity": 0.39934711643090315,
+   "sensitivity_ci95": [
+    0.36968202039085357,
+    0.43112426456633135
+   ]
+  },
+  {
+   "k_hours": 6,
+   "notifications": 5971,
+   "false_notifications": 2381,
+   "false_notifications_per_100_patient_days": 8.227497268011328,
+   "false_notifications_per_100_patient_days_ci95": [
+    6.972963806377168,
+    9.652456358580233
+   ],
+   "event_metric_patients": 919,
+   "timely_detections": 366,
+   "sensitivity": 0.3982589771490751,
+   "sensitivity_ci95": [
+    0.3684761666904524,
+    0.4300778714408519
+   ]
+  },
+  {
+   "k_hours": 12,
+   "notifications": 3574,
+   "false_notifications": 1503,
+   "false_notifications_per_100_patient_days": 5.193586053683757,
+   "false_notifications_per_100_patient_days_ci95": [
+    4.48344052964063,
+    5.987840540131784
+   ],
+   "event_metric_patients": 919,
+   "timely_detections": 344,
+   "sensitivity": 0.37431991294885747,
+   "sensitivity_ci95": [
+    0.3449349429249548,
+    0.40546961501301154
+   ]
+  },
+  {
+   "k_hours": 24,
+   "notifications": 2212,
+   "false_notifications": 1011,
+   "false_notifications_per_100_patient_days": 3.493490020142567,
+   "false_notifications_per_100_patient_days_ci95": [
+    3.0926720813720143,
+    3.923566784163416
+   ],
+   "event_metric_patients": 919,
+   "timely_detections": 204,
+   "sensitivity": 0.2219804134929271,
+   "sensitivity_ci95": [
+    0.1971098752949107,
+    0.2513670401648544
+   ]
+  }
+ ],
+ "stay_length": {
+  "A": {
+   "non_septic": {
+    "patients": 18546,
+    "at_least_48_hours": 4164,
+    "at_least_60_hours": 6,
+    "at_least_72_hours": 6,
+    "at_least_96_hours": 6
+   },
+   "septic": {
+    "patients": 1790,
+    "at_least_48_hours": 763,
+    "at_least_60_hours": 632,
+    "at_least_72_hours": 537,
+    "at_least_96_hours": 361
+   }
+  },
+  "B": {
+   "non_septic": {
+    "patients": 18858,
+    "at_least_48_hours": 4132,
+    "at_least_60_hours": 223,
+    "at_least_72_hours": 177,
+    "at_least_96_hours": 110
+   },
+   "septic": {
+    "patients": 1142,
+    "at_least_48_hours": 479,
+    "at_least_60_hours": 387,
+    "at_least_72_hours": 328,
+    "at_least_96_hours": 236
+   }
+  }
+ }
+}
