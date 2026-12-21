@@ -6,7 +6,7 @@
 - One process serves the built web app (``web/dist``) and the API, so one command runs the
   demo. Every response, a 500 error included, carries security headers: a
   Content-Security-Policy that allows only this origin, ``nosniff``, ``no-referrer`` and no
-  framing.
+  framing. Every ``/api`` response is also sent with ``Cache-Control: no-store``.
 """
 
 from __future__ import annotations
@@ -38,6 +38,7 @@ SECURITY_HEADERS = {
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Resource-Policy": "same-origin",
 }
+NO_STORE = {"Cache-Control": "no-store"}
 DIRECTIONS = ("A2B", "B2A")
 
 
@@ -153,6 +154,10 @@ def robustness_summary(results_dir: Path) -> dict[str, Any] | None:
     return {"bands": bands, "deferral": deferral, "budgets": budgets}
 
 
+def _is_api(request: Request) -> bool:
+    return request.url.path == "/api" or request.url.path.startswith("/api/")
+
+
 def create_app(demo_file: Path, results_dir: Path, static_dir: Path | None = None) -> FastAPI:
     doc: dict[str, Any] = json.loads(demo_file.read_text(encoding="utf-8"))
     results = results_summary(results_dir)
@@ -169,6 +174,8 @@ def create_app(demo_file: Path, results_dir: Path, static_dir: Path | None = Non
     async def security_headers(request: Request, call_next: RequestResponseEndpoint) -> Response:
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
+        if _is_api(request):
+            response.headers.update(NO_STORE)
         return response
 
     # An unexpected error is answered by Starlette's outermost error layer, which runs outside
@@ -176,7 +183,8 @@ def create_app(demo_file: Path, results_dir: Path, static_dir: Path | None = Non
     # text: no exception message, path or traceback ever reaches the browser.
     @app.exception_handler(Exception)
     async def server_error(request: Request, exc: Exception) -> Response:
-        return PlainTextResponse("Internal Server Error", status_code=500, headers=SECURITY_HEADERS)
+        headers = {**SECURITY_HEADERS, **(NO_STORE if _is_api(request) else {})}
+        return PlainTextResponse("Internal Server Error", status_code=500, headers=headers)
 
     @app.get("/api/summary")
     def summary() -> dict[str, Any]:

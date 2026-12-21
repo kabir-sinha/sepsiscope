@@ -142,6 +142,17 @@ def test_security_headers_on_every_response(web_client: TestClient, path: str) -
     assert headers["x-frame-options"] == "DENY"
 
 
+@pytest.mark.parametrize("path", ["/api/summary", "/api/results", "/api/patients/demo-1"])
+def test_api_responses_are_not_cached(web_client: TestClient, path: str) -> None:
+    response = web_client.get(path)
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_web_files_keep_default_caching(web_client: TestClient) -> None:
+    assert "cache-control" not in web_client.get("/assets/app.js").headers
+
+
 def test_server_error_is_plain_and_keeps_security_headers(tmp_path: Path) -> None:
     path = tmp_path / "demo.json"
     path.write_text(json.dumps(DOC))
@@ -157,6 +168,7 @@ def test_server_error_is_plain_and_keeps_security_headers(tmp_path: Path) -> Non
     assert response.text == "Internal Server Error"  # no message, path or traceback
     for name, value in SECURITY_HEADERS.items():
         assert response.headers[name] == value
+    assert response.headers["cache-control"] == "no-store"
 
 
 def test_built_bundle_has_no_ids_paths_or_source_maps() -> None:
