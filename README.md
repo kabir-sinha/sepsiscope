@@ -10,7 +10,7 @@ Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, wit
 
 [Demonstration video](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Demonstration-Video.mp4) · [Presentation (PDF)](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Presentation.pdf)
 
-![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk crosses the 4.96 % alert threshold at hour 9, inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
+![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk first crosses the 4.96 % alert threshold at hour 7 and is alerting again at hour 9, the first alert inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
 
 SepsiScope predicts sepsis hours before onset from routine ICU data (vital signs, laboratory
 values and demographics, hour by hour) in the 40,336 patients of the PhysioNet/CinC

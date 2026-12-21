@@ -94,7 +94,7 @@ export function Results() {
           <li>"Measurements so far" counts partly reflect time in the ICU and staff habits, not only illness.</li>
           <li>Most septic patients are still not warned in time, and most alerts are false.</li>
           <li>The alert threshold drifts at a new hospital (8.3 % instead of 5 %) unless it is re-set there.</li>
-          <li>Patients septic on admission cannot be warned early; their onset is set by a dataset rule.</li>
+          <li>Patients labelled septic from their first recorded hour cannot be warned early; their onset is set by a dataset rule.</li>
           <li>The modified scores lack items the data does not record (consciousness, mental state, band cells).</li>
           {doc.robustness && (
             <>

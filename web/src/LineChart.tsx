@@ -1,6 +1,7 @@
 // Hourly line chart in plain SVG. The SVG is drawn at its real on-screen width, so all text
-// is true pixels (12 px minimum). All charts share the x-axis "Hours since ICU admission",
-// one selected hour (solid line) and one hover hour (dashed preview).
+// is true pixels (12 px minimum). All charts share the x-axis "Hours since the first ICU
+// record" (the 0-based recorded hour, not ICULOS), one selected hour (solid line) and one
+// hover hour (dashed preview).
 import type { MouseEvent } from 'react'
 import { display, hourTicks, labelBox, niceAxis, placeLabel, thresholdCandidates } from './chartMath'
 import type { Box, Obstacles, Pt, Spot } from './chartMath'
@@ -233,7 +234,7 @@ export function LineChart(p: Props) {
             </text>
           ))}
           <text className="axis-label" x={PAD.left + plotW / 2} y={H - 6} textAnchor="middle">
-            Hours since ICU admission
+            Hours since the first ICU record
           </text>
           <text className="axis-label" transform={`translate(14 ${(PAD.top + H - PAD.bottom) / 2}) rotate(-90)`} textAnchor="middle">
             {p.yLabel}
