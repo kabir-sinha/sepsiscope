@@ -15,13 +15,13 @@ Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, wit
 SepsiScope predicts sepsis hours before onset from routine ICU data (vital signs, laboratory
 values and demographics, hour by hour) in the 40,336 patients of the PhysioNet/CinC
 Challenge 2019. A LightGBM model with calibrated probabilities is trained on one hospital
-and tested, with its alert threshold unchanged, on the other hospital, with the threshold
-set for alerts in 5 % of the training hospital's patient-hours. Every alert comes with its
-reasons, and an interactive demo replays real ICU stays hour by hour next to a modified
-NEWS2 score. A time-only control shows how much of the official score comes from time in
-the ICU, and where the model adds to it. The evaluation rules were fixed in advance (the
-protocol before the data was downloaded), and the whole analysis re-runs from one command
-into byte-identical result files ([details](#reproducibility)).
+and tested on the other with its alert threshold unchanged, set for alerts in 5 % of the
+training hospital's patient-hours. Every alert comes with its reasons, and an interactive
+demo replays real ICU stays hour by hour next to a modified NEWS2 score. A time-only control
+shows how much of the official score comes from time in the ICU, and where the model adds
+to it. The evaluation rules were fixed in advance (the protocol before the data was
+downloaded), and the whole analysis re-runs from one command into byte-identical result
+files ([details](#reproducibility)).
 
 ## Key results
 
@@ -75,10 +75,11 @@ cut-off set on the training hospital under the same 5 % budget.
 - **The official utility rewards time in the ICU.** In hospital A only 6 of 18,546 patients
   who never developed sepsis have 60 or more recorded hours (hospital B: 223 of 18,858), so
   a long record alone points to sepsis. The time-only control matches SepsiScope's utility:
-  paired difference −0.000 [−0.009, 0.009] (A → B) and −0.001 [−0.018, 0.014] (B → A).
+  paired difference −0.0001 [−0.009, 0.009] (A → B) and −0.0009 [−0.018, 0.014] (B → A).
 - **SepsiScope ranks patients far better** (AUROC +0.17 and +0.12) and, trained on B, warns
   29 % of patients whose sepsis starts in the first 48 hours, which no time rule can reach.
-  Trained on A, such early warnings are rare (2 of 468): the clearest limit of this model.
+  Trained on A, early warnings are rare (2 of 468), so that direction relies more on time in
+  the ICU.
 - **Fewer notifications with a cooldown:** most timely warnings follow an alert raised
   earlier (81 % and 73 %). Allowing one notification per 6 hours cuts notifications by 84 %
   (A → B) and 79 % (B → A) and keeps 366 of 367 and 784 of 816 warnings made 1–12 hours

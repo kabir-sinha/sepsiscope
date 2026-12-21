@@ -123,8 +123,8 @@ have 60 or more recorded hours (hospital B: 223 of 18,858).
 | Alert rate | 4.8 % | 5.1 % | 8.3 % | 4.9 % |
 | Timely sensitivity | 0.402 [0.372, 0.433] | 0.387 [0.357, 0.420] | 0.545 [0.519, 0.568] | 0.366 [0.342, 0.389] |
 
-- **Utility difference, SepsiScope − time-only (paired):** −0.000 [−0.009, 0.009] (A→B) and
-  −0.001 [−0.018, 0.014] (B→A).
+- **Utility difference, SepsiScope − time-only (paired):** −0.0001 [−0.009, 0.009] (A→B) and
+  −0.0009 [−0.018, 0.014] (B→A).
 - **Onset bands** (timely detections / patients, sensitivity [95 % CI]; onset = first label
   hour + 6, septic patients positive from the first hour excluded):
 
