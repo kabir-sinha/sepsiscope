@@ -444,6 +444,24 @@ def analyses_alert_quality() -> None:
         typer.echo(f"wrote {path.relative_to(REPO_ROOT)}")
 
 
+@analyses_app.command("shortcut")
+def analyses_shortcut() -> None:
+    """Post-hoc, exploratory: time-in-ICU control, onset bands, calibration (ADR 0032)."""
+    from sepsiscope.config import load_config
+    from sepsiscope.evaluation import shortcut
+
+    cfg = load_config()
+    reports = REPO_ROOT / cfg.paths.reports_dir
+    for path in shortcut.run(
+        cfg,
+        REPO_ROOT / cfg.paths.data_dir,
+        REPO_ROOT / cfg.paths.splits_dir,
+        reports / "results",
+        REPO_ROOT / cfg.paths.models_dir,
+    ):
+        typer.echo(f"wrote {path.relative_to(REPO_ROOT)}")
+
+
 @app.command()
 def reproduce(
     retune: bool = typer.Option(False, "--retune", help="Repeat the tuning first (~30 min)."),

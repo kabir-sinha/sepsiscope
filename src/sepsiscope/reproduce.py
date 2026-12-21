@@ -31,6 +31,7 @@ AFTER_MODELS: tuple[tuple[str, ...], ...] = (
     ("analyses", "deferral"),
     ("analyses", "budgets"),
     ("analyses", "alert-quality"),
+    ("analyses", "shortcut"),
     ("demo", "build"),
 )
 
