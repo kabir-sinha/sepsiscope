@@ -158,8 +158,8 @@ uv run sepsiscope data download
 
 Then one command runs everything else in order (data verification, build and splits,
 features, training from the committed tuned parameters, evaluation, ablations, the
-stress tests, the alert-quality analysis and the demo data) and stops at the first
-failure:
+stress tests, the alert-quality and time-in-ICU analyses and the demo data) and stops at
+the first failure:
 
 ```bash
 uv run sepsiscope reproduce
