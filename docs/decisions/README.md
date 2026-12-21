@@ -49,3 +49,4 @@ A decision is changed by a new ADR that supersedes it; editorial fixes keep the 
 | [0028](0028-grouped-monthly-dependabot.md) | Monthly, grouped Dependabot updates (minor + patch per ecosystem) | Accepted |
 | [0030](0030-land-by-fast-forward.md) | Changes land on `main` by fast-forward only; no GitHub merge buttons | Accepted |
 | [0031](0031-repository-hygiene.md) | Repository hygiene: rules, commits, local values, names, secrets | Accepted |
+| [0032](0032-post-hoc-time-in-icu-analysis.md) | Post-hoc, exploratory time-in-ICU analysis (clock control, onset bands, calibration) | Accepted |
