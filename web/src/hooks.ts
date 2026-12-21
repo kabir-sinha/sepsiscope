@@ -1,6 +1,6 @@
 // Shared hooks (no components here): measured element width and the page tooltip API.
 import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 // Measured before the first paint (layout effect), so a chart is never drawn at the
 // fallback width on a narrow screen; a ResizeObserver keeps it current afterwards.
@@ -22,7 +22,9 @@ export function useWidth<T extends HTMLElement>(fallback = 700): [React.RefObjec
   return [ref, width]
 }
 
-export type TipApi = { show: (e: MouseEvent, content: ReactNode) => void; hide: () => void }
+// A pointer event, or any screen point (keyboard focus passes the focused element's position).
+export type TipPoint = { clientX: number; clientY: number }
+export type TipApi = { show: (at: TipPoint, content: ReactNode) => void; hide: () => void }
 export const TipContext = createContext<TipApi>({ show: () => {}, hide: () => {} })
 
 export const useTooltip = () => useContext(TipContext)

@@ -1,16 +1,17 @@
 // Shared UI pieces: measured width (so SVG text is drawn at true pixel size), a single
 // pointer-following tooltip, legends and the "Show as table" disclosure.
 import { useCallback, useEffect, useState } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { TipContext } from './hooks'
+import type { TipPoint } from './hooks'
 
 type Tip = { x: number; y: number; content: ReactNode } | null
 // One tooltip for the whole page. It follows the pointer (fixed position, offset below-right,
 // flipped near the window edges), ignores the pointer itself and closes on leave.
 export function TooltipProvider({ children }: { children: ReactNode }) {
   const [tip, setTip] = useState<Tip>(null)
-  const show = useCallback((e: MouseEvent, content: ReactNode) => {
-    setTip({ x: e.clientX, y: e.clientY, content })
+  const show = useCallback((at: TipPoint, content: ReactNode) => {
+    setTip({ x: at.clientX, y: at.clientY, content })
   }, [])
   const hide = useCallback(() => setTip(null), [])
   useEffect(() => {

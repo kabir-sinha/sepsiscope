@@ -1,6 +1,7 @@
 // "Why did it alert?": the model's top 5 reasons at the selected hour, as one list.
 // Each row: the full plain-English sentence, an inline bar (orange-red raises the risk,
-// blue lowers it) and the value with its unit. Raw log-odds appear only in the tooltip.
+// blue lowers it) and the value with its unit. Raw log-odds appear only in the tooltip, shown
+// on hover or keyboard focus; each row's accessible name carries the same value.
 import { display } from './chartMath'
 import { useTooltip } from './hooks'
 import type { Reason } from './types'
@@ -41,13 +42,21 @@ export function WhyPanel({ hour, reasons, risk, alerted, threshold }: Props) {
         {reasons.map((r) => {
           const up = r.contribution > 0
           const pct = (Math.abs(r.contribution) / max) * 100
+          const logOdds = `${up ? '+' : ''}${r.contribution.toFixed(3)} log-odds (model's internal scale)`
+          const valueText = r.value === null ? 'not measured yet' : `${display(r.value)} ${r.unit}`.trim()
+          const tipText = <span>{`${r.label}: ${logOdds}`}</span>
           return (
             <li
               key={r.feature}
-              onMouseMove={(e) =>
-                tip.show(e, <span>{`${r.label}: ${up ? '+' : ''}${r.contribution.toFixed(3)} log-odds (model's internal scale)`}</span>)
-              }
+              tabIndex={0}
+              aria-label={`${up ? 'Raises' : 'Lowers'} the risk: ${r.sentence}. Value: ${valueText}. ${r.label}: ${logOdds}.`}
+              onMouseMove={(e) => tip.show(e, tipText)}
               onMouseLeave={tip.hide}
+              onFocus={(e) => {
+                const box = e.currentTarget.getBoundingClientRect()
+                tip.show({ clientX: box.left, clientY: box.bottom }, tipText)
+              }}
+              onBlur={tip.hide}
             >
               <p className="reason-sentence">
                 <span className={up ? 'arrow raise-text' : 'arrow lower-text'} aria-label={up ? 'raises' : 'lowers'}>
@@ -60,9 +69,7 @@ export function WhyPanel({ hour, reasons, risk, alerted, threshold }: Props) {
                 <div className="bar-track" aria-hidden="true">
                   <div className={up ? 'bar raise' : 'bar lower'} style={{ width: `${Math.max(pct, 3)}%` }} />
                 </div>
-                <span className="num reason-value">
-                  {r.value === null ? 'not measured yet' : `${display(r.value)} ${r.unit}`.trim()}
-                </span>
+                <span className="num reason-value">{valueText}</span>
               </div>
               {r.process && <p className="help small">Reflects how often staff checked, not the value itself.</p>}
             </li>
