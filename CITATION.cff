@@ -8,7 +8,7 @@ version: "1.2.1"
 date-released: "2026-12-06"
 license: Apache-2.0
 repository-code: "https://github.com/kabir-sinha/sepsiscope"
-abstract: "Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert. A research prototype (not for clinical use) that predicts sepsis hours before onset from routine ICU data under a fixed 5 % alarm budget, with explanations, validated strictly across two hospitals of the PhysioNet/CinC Challenge 2019."
+abstract: "Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, with a reason behind every alert. A research prototype (not for clinical use) that predicts sepsis hours before onset from routine ICU data under a fixed 5 % alarm budget, with explanations, validated strictly across two hospitals of the PhysioNet/CinC Challenge 2019."
 keywords:
   - sepsis
   - early warning

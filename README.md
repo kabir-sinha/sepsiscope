@@ -4,7 +4,7 @@
 
 **See sepsis coming.**
 
-Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert.
+Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, with a reason behind every alert.
 
 **Research prototype — not for clinical use.**
 

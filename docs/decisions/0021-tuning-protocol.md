@@ -11,7 +11,7 @@ Fixing them now, before model training, prevents tuning until the result looks g
 ## Decision
 - **Search:** Optuna TPE sampler, seed 42, at most **50 trials**, median pruner.
 - **Objective:** mean row-level **AUPRC** over `GroupKFold(5)` folds of the training split
-  only (validation, calibration and the other hospital are never seen during tuning).
+  only (validation, calibration and the other hospital are not used during tuning).
 - **The official utility is reported, never optimised.** It depends on a threshold and
   on the alarm budget, and optimising it directly would tune the threshold implicitly.
 

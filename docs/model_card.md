@@ -1,6 +1,6 @@
 # Model card: SepsiScope LightGBM (Platt-calibrated)
 
-**See sepsis coming.** Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert.
+**See sepsis coming.** Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, with a reason behind every alert.
 
 Structure follows [Mitchell et al. 2019, "Model Cards for Model Reporting"](https://doi.org/10.1145/3287560.3287596).
 Every number below is copied from a committed result file (named next to it); nothing is

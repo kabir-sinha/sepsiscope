@@ -67,7 +67,7 @@ function App() {
             <h1>SepsiScope</h1>
             <p className="byline">Built by Kabir</p>
             <p className="help big">
-              <strong>See sepsis coming.</strong> Hour-by-hour ICU sepsis risk that holds up at hospitals it has never seen, with a reason behind every alert.
+              <strong>See sepsis coming.</strong> Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, with a reason behind every alert.
             </p>
           </div>
           <button type="button" className="btn" aria-pressed={theme === 'dark'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
