@@ -5,10 +5,17 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ## [Unreleased]
 
+### Added
+- Time-in-ICU analysis: a time-only control, onset-time bands, first alerts, calibration
+  among alerting hours and notification cooldowns (`sepsiscope analyses shortcut`,
+  ADR 0032).
+
 ### Changed
 - Documentation wording and structure.
 - Dependencies: setup-uv 10.4.2, setup-node 7.2.0; web: vite 8.4.1, oxlint 1.96.0,
   @vitejs/plugin-react 6.3.1.
+- README and model card: new tagline, a 'What the model learned' section, 'pre-specified'
+  wording; the 2019 Challenge comparison is removed.
 
 ## [1.2.1] – 2026-12-06
 
