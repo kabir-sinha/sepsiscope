@@ -5,6 +5,10 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ## [Unreleased]
 
+### Changed
+- README links to the presentation attached to the v1.3.0 release; note on how the EDA
+  figures are made.
+
 ## [1.3.0] – 2026-12-21
 
 ### Added

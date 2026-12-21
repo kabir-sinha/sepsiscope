@@ -8,7 +8,7 @@ Hour-by-hour ICU sepsis risk, trained on one hospital and tested on another, wit
 
 **Research prototype — not for clinical use.**
 
-[Demonstration video](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Demonstration-Video.mp4) · [Presentation (PDF)](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Presentation.pdf)
+[Demonstration video](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.2.0/SepsiScope-Demonstration-Video.mp4) · [Presentation (PDF)](https://github.com/kabir-sinha/sepsiscope/releases/download/v1.3.0/SepsiScope-Presentation.pdf)
 
 ![SepsiScope demo replaying one ICU stay: the hourly predicted sepsis risk first crosses the 4.96 % alert threshold at hour 7 and is alerting again at hour 9, the first alert inside the early-warning window before onset at hour 21, next to the modified NEWS2 score; a side panel lists why the model alerted (temperature and how recently staff measured blood gases and oxygen)](docs/img/hero.png)
 
@@ -168,7 +168,9 @@ uv run sepsiscope reproduce
 
 About 30 minutes and up to about 6 GiB of memory on a laptop. `--dry-run` lists the steps;
 `--retune` repeats the hyperparameter tuning first (about 30 minutes more; a resumed tuning
-run is not byte-identical). Then start the demo:
+run is not byte-identical). It does not redraw the six EDA figures: they come from
+`notebooks/01_eda.ipynb`, and the byte check covers them as committed. Then start the
+demo:
 
 ```bash
 uv run sepsiscope demo serve
