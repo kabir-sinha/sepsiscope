@@ -25,4 +25,4 @@ Every model that can defer reports, on the **unseen (target) hospital**:
 The robustness checks must log the deferral decision per hour so these numbers can be recomputed.
 
 ## Sources
-`docs/protocol.md` section 5 · Pre-registered before implementation (planning note, not published)
+`docs/protocol.md` section 5 · Pre-specified before implementation (planning note, not published)

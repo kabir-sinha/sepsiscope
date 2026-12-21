@@ -6,7 +6,7 @@
 ## Context
 SepsiScope is built on clinical data. Its repository must never hold patient-level data,
 trained models, credentials or personal information about contributors, and the record of
-when the protocol and the pre-registered criteria were written must stay trustworthy.
+when the protocol and the pre-specified criteria were written must stay trustworthy.
 
 ## Decision
 - **One rule set.** `src/sepsiscope/audit/` holds every rule; the pre-commit hook, the

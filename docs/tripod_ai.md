@@ -49,7 +49,7 @@ and 26 in prose is the project report (later); until then the files below hold t
 | 18a | Funding | `docs/datasheet.md` "Motivation" | done (no funding) |
 | 18b | Conflicts of interest | project report (later) | not done: to be declared in the report |
 | 18c | Protocol access | `docs/protocol.md` (frozen; changes by ADR) | done |
-| 18d | Registration | `docs/protocol.md` | not done: not registered (pre-registration by committed ADRs only) |
+| 18d | Registration | `docs/protocol.md` | not done: not registered (pre-specified in committed ADRs only) |
 | 18e | Data availability | `README.md` "Data attribution"; `docs/data_card.md` | done (public, CC BY 4.0) |
 | 18f | Code availability | `README.md` | done: code Apache-2.0, documents and results CC BY 4.0 (ADR 0026); `CITATION.cff` |
 | 19 | Patient and public involvement | — | not done: no patient or public involvement (retrospective analysis of a public, de-identified dataset) |

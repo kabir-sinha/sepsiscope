@@ -13,7 +13,7 @@ For a direction such as A2B (source A, target B):
 4. **Secondary, "deployment adaptation":** re-set the threshold from the target's
    unlabelled **calibration-split** scores and evaluate on the other target patients.
 5. With LightGBM and baselines in one run: paired bootstrap CIs of LightGBM minus each
-   baseline (same resamples) and the pre-registered criterion (ADR 0022 item 10).
+   baseline (same resamples) and the pre-specified criterion (ADR 0022 item 10).
 
 Result files hold numbers only: no patient IDs, no paths, no timestamps, so a re-run gives
 byte-identical files.

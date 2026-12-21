@@ -35,7 +35,7 @@ seeing results, so they are fixed here first.
 9. **Explanations** are LightGBM's built-in feature contributions (`pred_contrib`) on the
    raw log-odds. Platt scaling is monotone, so it keeps the ordering of the raw scores and
    the explanations stay valid for the calibrated alert.
-10. **Pre-registered success criterion.** LightGBM beats the logistic regression only if the
+10. **Pre-specified success criterion.** LightGBM beats the logistic regression only if the
     paired 95 % CI for the utility difference (LightGBM minus logistic regression) excludes
     0, **in each direction** (A→B and B→A).
 
@@ -60,5 +60,5 @@ Model results are judged by criterion 10, fixed before any result. A "no" is rep
 such.
 
 ## Sources
-Pre-registered before implementation (planning note, not published) · `docs/protocol.md` sections 4–8 · ADR 0004 (no pickle) · ADR 0015
+Pre-specified before implementation (planning note, not published) · `docs/protocol.md` sections 4–8 · ADR 0004 (no pickle) · ADR 0015
 (unit columns) · ADR 0021 (tuning)

@@ -24,5 +24,5 @@ Fixing them now, before model training, prevents tuning until the result looks g
 Model tuning has a fixed budget; any extra trials need a new ADR.
 
 ## Sources
-`docs/protocol.md` section 4 · Pre-registered before implementation (planning note, not published) ·
+`docs/protocol.md` section 4 · Pre-specified before implementation (planning note, not published) ·
 [Optuna](https://optuna.org/) (pinned 5.0.0 in `pyproject.toml`)

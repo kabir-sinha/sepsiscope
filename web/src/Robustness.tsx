@@ -73,7 +73,7 @@ export function Robustness({ r }: { r: RobustnessDoc }) {
         )
       })}
       <p className="finding">
-        <strong>Pre-registered result: {collapsed ? 'collapse in both directions' : 'no collapse in both directions'}.</strong> The rule
+        <strong>Pre-specified result: {collapsed ? 'collapse in both directions' : 'no collapse in both directions'}.</strong> The rule
         flags a band whose AUROC upper CI is below 0.60 or whose AUROC is more than 0.10 below the whole stay. Flagged:{' '}
         {Object.entries(r.bands)
           .flatMap(([d, x]) => x.collapse.flagged_bands.map((f) => `${d === 'A2B' ? 'A → B' : 'B → A'} ${bandName(f.band)}: ${f.reasons.join('; ')}`))

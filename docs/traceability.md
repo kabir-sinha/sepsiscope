@@ -1,6 +1,6 @@
 # Traceability: protocol → code → test → result
 
-Every rule in the frozen protocol (`docs/protocol.md`) and every pre-registered evaluation decision, with the
+Every rule in the frozen protocol (`docs/protocol.md`) and every pre-specified evaluation decision, with the
 code that implements it, the test that checks it, and where its result is written. Result
 files under `reports/results/` hold numbers only (no patient IDs) and are byte-identical on
 a re-run of `uv run sepsiscope evaluate --all-baselines`.

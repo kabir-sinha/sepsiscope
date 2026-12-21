@@ -26,7 +26,7 @@ export function Results() {
         </p>
         <UtilityChart doc={doc} />
         <p className="help">
-          Pre-registered test: SepsiScope beats the logistic regression only if the 95 % interval of the utility difference excludes
+          Pre-specified test: SepsiScope beats the logistic regression only if the 95 % interval of the utility difference excludes
           0 in both directions.{' '}
           {Object.entries(doc.criterion).map(([d, c]) => (
             <span key={d} className="num">
@@ -99,7 +99,7 @@ export function Results() {
           {doc.robustness && (
             <>
               <li>
-                Pre-registered shortcut check failed ("collapse"): after 96 hours in the ICU the model ranks patients barely better
+                Pre-specified shortcut check failed ("collapse"): after 96 hours in the ICU the model ranks patients barely better
                 than chance (AUROC {doc.robustness.bands.A2B.models.lgbm.bands['96h+'].auroc.point.toFixed(3)} and{' '}
                 {doc.robustness.bands.B2A.models.lgbm.bands['96h+'].auroc.point.toFixed(3)}), and trained on hospital A it gives almost no
                 alerts in the first 48 hours: much of its signal tracks time in the ICU.

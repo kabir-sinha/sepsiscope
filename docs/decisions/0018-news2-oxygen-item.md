@@ -37,4 +37,4 @@ Modified NEWS2 may under-score patients on oxygen whose FiO2 was not charted eve
 
 ## Sources
 `docs/protocol.md` section 7 · `src/sepsiscope/data/clean.py` (FiO2 rule) · ADR 0014 ·
-Pre-registered before implementation (planning note, not published)
+Pre-specified before implementation (planning note, not published)

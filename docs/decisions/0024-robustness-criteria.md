@@ -1,4 +1,4 @@
-# 0024 — Pre-registered criteria for the shortcut check, deferral and budgets
+# 0024 — Pre-specified criteria for the shortcut check, deferral and budgets
 
 **Date:** 2026-11-14 · **Status:** Accepted · **Does not change** `docs/protocol.md`
 (adds analyses; fixed before any robustness result exists)
@@ -40,7 +40,7 @@ so the rules are fixed here first.
 6. **Lead times and subgroups (C3).** Lead-time percentiles (10th–90th) and a 0–12 h
    histogram among timely detected patients; subgroup CIs by patient bootstrap within each
    group (sex, age < 65 / ≥ 65), 1,000 resamples, seed 42, with the paired LightGBM − LR
-   difference. Subgroup results are descriptive; no subgroup claim is pre-registered.
+   difference. Subgroup results are descriptive; no subgroup claim is pre-specified.
 7. **Reproducibility check.** Byte-identical comparisons ignore only the `git_commit` key in
    `model.json`, which records HEAD by design.
 
@@ -66,7 +66,7 @@ decisions are written to the ignored `data/` folder so the ADR 0020 metrics can 
 recomputed; only aggregates are committed.
 
 ## Sources
-Pre-registered before implementation (planning note, not published) · `docs/protocol.md` sections 3, 5, 6 · ADR 0019 (strict external
+Pre-specified before implementation (planning note, not published) · `docs/protocol.md` sections 3, 5, 6 · ADR 0019 (strict external
 headline) · ADR 0020 (deferral metrics) · ADR 0022 (calibration split, Platt headline) ·
 Vovk V. et al., *Algorithmic Learning in a Random World* (2005), Mondrian conformal
 prediction · Angelopoulos A.N., Bates S., *A Gentle Introduction to Conformal Prediction*

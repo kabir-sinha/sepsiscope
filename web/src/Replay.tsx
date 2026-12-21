@@ -148,7 +148,7 @@ export function Replay({ summary, active }: { summary: Summary; active: boolean 
         </label>
         <span className="help small">
           Threshold <span className="num">{pct(thr)} %</span> (NEWS2 ≥ {n2thr}), chosen on hospital B's validation patients only.
-          {k === headlineK ? ' This is the pre-registered setting.' : ' Exploratory: the headline uses 5 %.'}
+          {k === headlineK ? ' This is the pre-specified setting.' : ' Exploratory: the headline uses 5 %.'}
         </span>
       </div>
 

@@ -1,4 +1,4 @@
-"""POST-HOC, EXPLORATORY analysis (not pre-registered; the headline model is unchanged).
+"""POST-HOC, EXPLORATORY analysis (not pre-specified; the headline model is unchanged).
 
 Question: the cumulative "measurements so far" counts (``<var>__n``) dominate the A2B
 explanations, and a cumulative count grows with time in the ICU, so it partly proxies

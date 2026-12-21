@@ -12,7 +12,7 @@ A decision is changed by a new ADR that supersedes it; editorial fixes keep the 
 | [0013](0013-stratified-patient-splits.md) | Patient-level 60/20/20 splits, stratified by the septic flag, seed 42 | No patient appears in two splits; every split has the same share of septic patients |
 | [0019](0019-strict-external-validation-headline.md) | The headline is strict external validation: train on one hospital, test unchanged on the other | The reported numbers are what a new hospital would see without any local retuning |
 | [0022](0022-model-decisions.md) | Separate calibration split, Platt scaling, pre-set success criterion against the logistic regression | Calibration and thresholds never reuse the same rows; "better than the baseline" was defined in advance |
-| [0024](0024-robustness-criteria.md) | Pass/fail rules for the robustness checks written down before running them | The ICU-stay, deferral and alarm-budget checks are reported exactly as pre-registered |
+| [0024](0024-robustness-criteria.md) | Pass/fail rules for the robustness checks written down before running them | The ICU-stay, deferral and alarm-budget checks are reported exactly as pre-specified |
 | [0004](0004-models-as-text-never-pickle.md) | Models saved as LightGBM text plus JSON; never pickle | Saved models are readable, diffable and cannot run code when loaded |
 | [0031](0031-repository-hygiene.md) | Repository hygiene: one rule set for hooks, CI and a full-history audit; UTC commits | No patient data, models, secrets or personal data enter the repository |
 | [0026](0026-open-licences.md) | Apache-2.0 for code; CC BY 4.0 for documentation, figures and results | Others may reuse and cite the work; the PhysioNet attribution is kept |
@@ -42,7 +42,7 @@ A decision is changed by a new ADR that supersedes it; editorial fixes keep the 
 | [0020](0020-deferral-metrics.md) | Deferral metrics for the trust layer | Accepted |
 | [0021](0021-tuning-protocol.md) | Tuning: Optuna TPE, 50 trials, mean AUPRC over GroupKFold(5) | Accepted |
 | [0022](0022-model-decisions.md) | Calibration split, Platt headline, ablations, tracking, no class weights, success criterion | Accepted |
-| [0024](0024-robustness-criteria.md) | Pre-registered shortcut-check, deferral and budget criteria | Accepted |
+| [0024](0024-robustness-criteria.md) | Pre-specified shortcut-check, deferral and budget criteria | Accepted |
 | [0025](0025-attribution-on-the-demo.md) | One exact "Built by" + first-name byline on the demo header | Accepted |
 | [0026](0026-open-licences.md) | Apache-2.0 for code; CC BY 4.0 for docs, figures and results | Accepted |
 | [0027](0027-hold-pyarrow-duckdb-majors.md) | Hold major upgrades of pyarrow and duckdb (byte-identical reproducibility) | Accepted |

@@ -63,7 +63,7 @@ B2A on all 20,336 hospital-A patients. See `docs/data_card.md`.
 | ECE | 0.0058 | 0.0041 | same |
 | Utility minus logistic regression | +0.040 [+0.021, +0.059] | +0.167 [+0.147, +0.188] | `reports/results/paired_{A2B,B2A}.json` |
 
-- **Pre-registered criterion (ADR 0022 item 10): met** (paired CI excludes 0 both ways).
+- **Pre-specified criterion (ADR 0022 item 10): met** (paired CI excludes 0 both ways).
 - **Deployment adaptation** (threshold re-set on the target, secondary): utility 0.232
   (A→B) and 0.225 (B→A), alert rate 5.2 % both ways.
 - **Subgroups** (`reports/results/budgets_{A2B,B2A}.json`): LightGBM − LR utility CI above 0
