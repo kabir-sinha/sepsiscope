@@ -246,7 +246,7 @@ def build(
         ("Septic, missed", lambda s: later(s) and s.model.outcome == "never_warned"),
         ("Not septic, false alarms", lambda s: s.first is None and s.model.alert_hours >= 3),
         ("Not septic, quiet", lambda s: s.first is None and s.model.alert_hours == 0),
-        ("Septic on admission (onset at hour 6)", lambda s: s.first == 0),
+        ("Positive from the first recorded hour (onset set at hour 6)", lambda s: s.first == 0),
     ]
     patients = []
     for k, (story, rule) in enumerate(choices, start=1):
@@ -304,7 +304,8 @@ def build(
     doc = {
         "direction": DIRECTION,
         "note": "Research prototype, not for clinical use. Model trained on hospital B; "
-        "these hospital-A patients were never used for training, tuning or thresholds.",
+        "these six patients are from the test hospital (A), chosen to show each outcome, and "
+        "were never used for training, tuning or thresholds.",
         "lgbm_threshold": threshold,
         "lgbm_threshold_source": f"reports/results/lgbm_{DIRECTION}.json strict_external.threshold",
         "news2_threshold": news2_threshold,
