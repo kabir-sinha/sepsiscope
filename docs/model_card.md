@@ -18,8 +18,8 @@ estimated by hand. **Research prototype, not for clinical use; not a medical dev
   standard deviation over hours t-5..t, and the change since hour t-6). `ICULOS`, `HospAdmTime`, `Unit1` and `Unit2` are never features
   (ablation only). Schema: `reports/features/feature_schema.json`.
 - **Training:** source hospital's training split only (A: 12,202 patients, 474,382 hours;
-  B: 12,000 patients, 457,002 hours); hyperparameters by Optuna TPE, 50 trials, mean AUPRC
-  over GroupKFold(5) (ADR 0021; `reports/tuning/lgbm_{A2B,B2A}.json`). Platt scaling on the
+  B: 12,000 patients, 457,002 hours); hyperparameters by Optuna TPE, 50 trials (A: 23 completed, 27 pruned; B: 18 completed,
+  32 pruned), mean AUPRC over GroupKFold(5) (ADR 0021; `reports/tuning/lgbm_{A2B,B2A}.json`). Platt scaling on the
   source **calibration** split; alert threshold on the source **validation** split at a 5 %
   alarm budget (ADR 0022, protocol section 6). No class weights.
 - **Saved as:** LightGBM text + whitelisted JSON + feature schema (never pickle; ADR 0004),
@@ -105,3 +105,51 @@ B2A on all 20,336 hospital-A patients. See `docs/data_card.md`.
 - Recommendation: treat the results as evidence about a public benchmark, not about
   bedside performance; any further use needs prospective, multi-site validation and a
   model without time proxies.
+
+### Time in the ICU (post-hoc, ADR 0032)
+
+Exploratory, defined after the headline results (`reports/results/shortcut_{A2B,B2A}.json`);
+the protocol, the headline model, its threshold and its results are unchanged. A time-only
+control scores each hour by its recorded hour index and alerts from the 63rd recorded hour
+(cut-off set on the source validation split at the 5 % budget, like the headline threshold;
+source alert rate 5.0 % both ways). In hospital A only 6 of 18,546 never-septic patients
+have 60 or more recorded hours (hospital B: 223 of 18,858).
+
+| | A→B SepsiScope | A→B time-only | B→A SepsiScope | B→A time-only |
+|---|---|---|---|---|
+| Utility | 0.226 [0.204, 0.251] | 0.226 [0.203, 0.252] | 0.273 [0.257, 0.290] | 0.274 [0.255, 0.292] |
+| AUROC | 0.800 [0.790, 0.811] | 0.628 [0.609, 0.647] | 0.765 [0.756, 0.774] | 0.644 [0.630, 0.657] |
+| AUPRC | 0.070 [0.063, 0.080] | 0.048 [0.043, 0.055] | 0.094 [0.087, 0.103] | 0.076 [0.070, 0.083] |
+| Alert rate | 4.8 % | 5.1 % | 8.3 % | 4.9 % |
+| Timely sensitivity | 0.402 [0.372, 0.433] | 0.387 [0.357, 0.420] | 0.545 [0.519, 0.568] | 0.366 [0.342, 0.389] |
+
+- **Utility difference, SepsiScope − time-only (paired):** −0.000 [−0.009, 0.009] (A→B) and
+  −0.001 [−0.018, 0.014] (B→A).
+- **Onset bands** (timely detections / patients, sensitivity [95 % CI]; onset = first label
+  hour + 6, septic patients positive from the first hour excluded):
+
+| Onset (recorded hours) | A→B SepsiScope | A→B time-only | B→A SepsiScope | B→A time-only |
+|---|---|---|---|---|
+| 0–24 | 2 / 260, 0.008 [0.000, 0.019] | 0 / 260 | 134 / 523, 0.256 [0.219, 0.291] | 0 / 523 |
+| 24–48 | 0 / 208 | 0 / 208 | 120 / 350, 0.343 [0.295, 0.388] | 0 / 350 |
+| 48–96 | 152 / 234, 0.650 [0.590, 0.710] | 139 / 234, 0.594 [0.532, 0.655] | 289 / 372, 0.777 [0.736, 0.821] | 239 / 372, 0.642 [0.590, 0.692] |
+| 96 or more | 215 / 217, 0.991 [0.976, 1.000] | 217 / 217, 1.000 | 322 / 342, 0.942 [0.916, 0.964] | 342 / 342, 1.000 |
+
+- **First alerts:** of the timely detections, 299 of 369 (81 %, A→B) and 633 of 865 (73 %,
+  B→A) had their first-ever alert more than 12 hours before onset; the median first-ever
+  lead is 44 and 41 hours. A new alert episode starts 1–12 hours before onset in 109 and 506
+  of them.
+- **Calibration** (Platt, all target hours): Brier 0.0139 and 0.0205; calibration intercept
+  −0.326 and 0.074; slope 0.878 and 0.820. Over the alerting hours the mean predicted risk
+  is above the observed label rate: 0.166 against 0.089 (gap +0.077 [0.064, 0.087], A→B)
+  and 0.112 against 0.096 (gap +0.016 [0.010, 0.023], B→A).
+- **Notification cooldown:** an alerting hour notifies only if there was no notification in
+  the previous k hours. "Warned" = a notification 1–12 hours before onset, among 919 (A→B)
+  and 1,587 (B→A) septic patients not positive from the first hour.
+
+| k (hours) | A→B notifications | A→B false per 100 non-septic patient-days | A→B warned | B→A notifications | B→A false per 100 non-septic patient-days | B→A warned |
+|---|---|---|---|---|---|---|
+| 0 (every alerting hour) | 36,949 | 48.1 [39.6, 57.6] | 367 (0.399) | 65,440 | 102.2 [96.8, 108.5] | 816 (0.514) |
+| 6 | 5,971 | 8.2 [7.0, 9.7] | 366 (0.398) | 13,818 | 25.5 [24.5, 26.6] | 784 (0.494) |
+| 12 | 3,574 | 5.2 [4.5, 6.0] | 344 (0.374) | 9,845 | 19.9 [19.2, 20.6] | 726 (0.457) |
+| 24 | 2,212 | 3.5 [3.1, 3.9] | 204 (0.222) | 7,321 | 16.2 [15.7, 16.7] | 446 (0.281) |
