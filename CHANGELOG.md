@@ -17,6 +17,10 @@ Notable changes per release. Dates are ISO 8601. The format follows
 - README and model card: new tagline, a 'What the model learned' section, 'pre-specified'
   wording; the 2019 Challenge comparison is removed.
 
+### Fixed
+- Demo: no stale patient after quick switching; API responses are not cached; keyboard
+  access to explanation values; chart semantics; clearer patient and axis labels.
+
 ## [1.2.1] – 2026-12-06
 
 ### Added
