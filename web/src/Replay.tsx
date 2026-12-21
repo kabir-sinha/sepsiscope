@@ -1,7 +1,7 @@
 // "Patient replay": pick a held-out patient and replay the ICU stay hour by hour.
 // One selected hour drives everything: Play, the slider, ←/→ and clicks all set it.
 // Hovering a chart only previews an hour ("Hovering hour N").
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { display } from './chartMath'
 import { LineChart } from './LineChart'
 import type { Series } from './LineChart'
@@ -53,11 +53,20 @@ export function Replay({ summary, active }: { summary: Summary; active: boolean 
   const last =patient ? patient.hours - 1 : 0
   const revealed = patient ? (replay ? (hour ?? 0) : last) : 0
 
+  // One request at a time: switching patients aborts the previous request, and a response
+  // that arrives after a newer request started is ignored.
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
+
   function open(key: string) {
     setPlaying(false)
-    fetch(`/api/patients/${key}`)
+    request.current?.abort()
+    const controller = new AbortController()
+    request.current = controller
+    fetch(`/api/patients/${key}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((p: Patient) => {
+        if (request.current !== controller) return
         setPatient(p)
         setReplay(false)
         // Start at the first alert hour; with no alert, at the highest-risk hour.
@@ -66,7 +75,11 @@ export function Replay({ summary, active }: { summary: Summary; active: boolean 
         setHour(alerts.length ? alerts[0] : peak)
         setError(null)
       })
-      .catch(() => setError('Could not load that patient.'))
+      .catch((e: unknown) => {
+        if (e instanceof DOMException && e.name === 'AbortError') return
+        if (request.current !== controller) return
+        setError('Could not load that patient.')
+      })
   }
 
   // Playback: advance the selected hour; stop at the end of the stay.
