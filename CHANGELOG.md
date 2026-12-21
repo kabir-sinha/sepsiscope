@@ -5,6 +5,8 @@ Notable changes per release. Dates are ISO 8601. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-21
+
 ### Added
 - Time-in-ICU analysis: a time-only control, onset-time bands, first alerts, calibration
   among alerting hours and notification cooldowns (`sepsiscope analyses shortcut`,
